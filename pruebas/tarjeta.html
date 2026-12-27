@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Tarjeta para compartir</title>
+<!-- Imagen que sale al mandar el enlace por WhatsApp. Se captura a 1200 x 630 y se guarda en img/tarjeta.jpg. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,700&family=Alegreya+Sans:wght@500&display=swap">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; background: linear-gradient(#e2eaed, #cfe6d5); color: #12303f; }
+  img { position: absolute; left: 395px; top: -150px; width: 1010px; opacity: .85; mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+  svg { position: absolute; inset: 0; }
+  h1 { position: absolute; left: 76px; top: 168px; margin: 0; font: italic 700 158px/.95 Alegreya, serif; color: #0b5a8a; letter-spacing: -.01em; }
+  p { position: absolute; left: 82px; top: 350px; margin: 0; width: 640px; font: 500 45px/1.22 "Alegreya Sans", sans-serif; }
+</style>
+<img src="../img/relieve.svg" alt="">
+<svg viewBox="0 0 1200 630"></svg>
+<h1>Erre que erre</h1>
+<p>67 ejercicios para aprender R,<br>del manantial al mar</p>
+<script>
+  // Meandros con la curva de Langbein y Leopold, como el río de la portada.
+  const puntos = [];
+  let x = 1010;
+  let y = -20;
+  for (let s = 0; y < 660; s += 2) {
+    const giro = 1.12 * Math.sin((2 * Math.PI * s) / 330 + 0.6);
+    x += 2 * Math.sin(giro);
+    y += 2 * Math.cos(giro);
+    puntos.push([x, y]);
+  }
+  const camino = (p) => `M${p.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join('L')}`;
+  const paradas = [70, 175, 285, 395, 500, 595].map((alto) => puntos.find((p) => p[1] >= alto));
+  const corte = puntos.indexOf(paradas[3]);
+  const trazo = (p, color, ancho) => `<path d="${camino(p)}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  document.querySelector('svg').innerHTML = trazo(puntos, '#b9ae8c', 35) + trazo(puntos, '#e6dfca', 30)
+    + trazo(puntos.slice(0, corte), '#1d6a9c', 35) + trazo(puntos.slice(0, corte), '#3b95cd', 30)
+    + paradas.map(([a, b], i) => (i < 4
+      ? `<circle cx="${a}" cy="${b}" r="19" fill="#0b5a8a" stroke="#fff" stroke-width="4"/><path d="M${a - 8.5} ${b + .5}l6.5 7L${a + 9.5} ${b - 7.5}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<circle cx="${a}" cy="${b}" r="18" fill="#fff" stroke="#12303f" stroke-width="4"/>`)).join('');
+</script>
+</html>

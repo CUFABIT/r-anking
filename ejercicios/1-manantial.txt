@@ -1,0 +1,303 @@
+@nivel 1
+nombre: Manantial
+tema: Calculadora y variables
+texto: R como calculadora, guardar valores y entender los errores.
+
+@ejercicio 1-1 corto
+titulo: R como calculadora
+origen: Manual 1.4
+[aprende]
+R calcula lo que le escribas. Los operadores son `+`, `-`, `*`, `/` y `^` (potencia). Las funciones llevan siempre paréntesis: `sqrt(16)` es la raíz de 16.
+
+Con `=` guardas el resultado en una variable:
+
+    total = 3 * 4
+[haz]
+1. En `r1`, 5 por 2, menos 3.
+2. En `r2`, la raíz cuadrada de 16.
+3. En `r3`, 2 elevado a 3.
+4. En `r4`, el valor absoluto de -12, con `abs`.
+
+Escribe la operación, no el resultado: que calcule R.
+[plantilla]
+# 1) 5 por 2, menos 3
+r1 = ...
+
+# 2) Raíz cuadrada de 16
+r2 = ...
+
+# 3) 2 elevado a 3
+r3 = ...
+
+# 4) Valor absoluto de -12
+r4 = ...
+[solucion]
+r1 = (5 * 2) - 3
+r2 = sqrt(16)
+r3 = 2^3
+r4 = abs(-12)
+[pistas]
+- La raíz es `sqrt()`, la potencia es `^` (también vale `**`) y el valor absoluto es `abs()`.
+- La primera es `r1 = (5 * 2) - 3`. Las demás siguen la misma idea.
+[comprueba]
+valor("r1")
+valor("r2")
+valor("r3")
+valor("r4")
+
+@ejercicio 1-2 corto
+titulo: Guardar valores en variables
+origen: Manual 2.1 a 2.3
+[aprende]
+Una variable guarda un valor con un nombre. El texto va siempre entre comillas y los números sin ellas. `class(x)` te dice de qué tipo es `x`.
+
+También verás `<-` en lugar de `=`. Hacen lo mismo.
+[haz]
+1. Guarda el texto Tajo en `rio`.
+2. Guarda el número 1007 en `longitud`: son sus kilómetros.
+3. Guarda en `tipo_rio` y en `tipo_longitud` la clase de cada una, con `class()`.
+4. Guarda en `metros` la longitud en metros, usando la variable `longitud`.
+[plantilla]
+# 1) Nombre del río (es texto)
+rio = ...
+
+# 2) Longitud en km (es un número)
+longitud = ...
+
+# 3) De qué tipo es cada una
+tipo_rio = ...
+tipo_longitud = ...
+
+# 4) La longitud en metros
+metros = ...
+[solucion]
+rio = "Tajo"
+longitud = 1007
+tipo_rio = class(rio)
+tipo_longitud = class(longitud)
+metros = longitud * 1000
+[pistas]
+- El texto necesita comillas rectas: `"Tajo"`. El número no lleva nada.
+- Para el tipo, `class(rio)`. Para los metros, multiplica `longitud` por 1000.
+[comprueba]
+valor("rio")
+valor("longitud")
+valor("tipo_rio")
+valor("tipo_longitud")
+valor("metros")
+[variantes]
+longitud = 250
+
+@ejercicio 1-3 corto
+titulo: De la fórmula a R
+origen: Manual 9.2
+[aprende]
+Para pasar una fórmula a R:
+
+- La raíz de x es `sqrt(x)` y el valor absoluto `abs(x)`.
+- El logaritmo neperiano es `log(x)`. En otra base, `log(x, base=5)`.
+- e^{x} es `exp(x)` y el arcocoseno `acos(x)`.
+- El producto siempre lleva `*`, y `pi` ya está definido.
+[haz]
+1. `f1` = cos(−ln(2π))
+2. `f2` = e^{−1 / tan(12)}
+3. `f3` = arccos(1 / e^{2·sen(π/4)})
+4. `f4` = log_{5}(7)
+[plantilla]
+# 1) cos(-ln(2*pi))
+f1 = ...
+
+# 2) e elevado a (-1 / tan(12))
+f2 = ...
+
+# 3) arcocoseno de 1 / e^(2*sen(pi/4))
+f3 = ...
+
+# 4) logaritmo en base 5 de 7
+f4 = ...
+[solucion]
+f1 = cos(-log(2 * pi))
+f2 = exp(-1 / tan(12))
+f3 = acos(1 / exp(2 * sin(pi / 4)))
+f4 = log(7, base=5)
+[pistas]
+- Escribe la fórmula de dentro hacia fuera. En la primera, lo de dentro es `2 * pi`, luego `log()`, luego el signo y por último `cos()`.
+- El seno en R es `sin()`. La tercera empieza así: `acos(1 / exp(...))`.
+[comprueba]
+valor("f1")
+valor("f2")
+valor("f3")
+valor("f4")
+
+@ejercicio 1-4 corto
+titulo: Cinco asignaciones rotas
+origen: Práctica 3, ejercicio 8
+[aprende]
+A la izquierda del `=` solo puede ir un nombre: ni un número ni una operación. Los nombres no llevan símbolos como `?`.
+
+Hay cuentas imposibles que R no marca como error: `log(-3)` da `NaN` (no es un número) y un aviso.
+[haz]
+Este código no funciona. Corrígelo para que:
+
+1. `a` valga 10 y `b` valga 2.
+2. `c` sea la suma de las dos.
+3. `f` sea `a` menos `c`.
+4. `g` sea el logaritmo del valor absoluto de `f`.
+[plantilla]
+10 = a
+b? = 2
+a+b = c
+f = a-c
+log(-abs(f)) = g
+[solucion]
+a = 10
+b = 2
+c = a+b
+f = a-c
+g = log(abs(f))
+[pistas]
+- En las líneas 1, 3 y 5 el nombre está al otro lado del `=`.
+- En la última, además de darle la vuelta, sobra el signo menos: `abs(f)` ya es positivo y con el menos delante el logaritmo no existe.
+[comprueba]
+valor("a")
+valor("b")
+valor("c")
+valor("f")
+valor("g")
+[variantes]
+a = 25; b = 7
+
+@ejercicio 1-5 corto
+titulo: Paréntesis y operadores sueltos
+origen: Práctica 3, ejercicio 8
+[aprende]
+Cada paréntesis que se abre se cierra, y entre dos números siempre va un operador, y solo uno.
+
+Si a la consola le falta algo por cerrar, en vez de `>` te enseña un `+` y se queda esperando. Pulsa Esc para salir.
+[haz]
+Corrige el código para que calcule esto:
+
+1. `h`: el doble del coseno de `g`.
+2. `j`: el valor absoluto de `h`.
+3. `k`: 1 más 2.
+4. `m`: 1 elevado a 2.
+5. `n`: el coseno de −2·(5+3)·34.
+[plantilla]
+g = 0.5
+h = cos*2(g)
+j = abs(h
+k = 1+*2
+m = 1(**2)
+n = cos(-2*(5+3)34)
+[solucion]
+g = 0.5
+h = cos(g)*2
+j = abs(h)
+k = 1+2
+m = 1**2
+n = cos(-2*(5+3)*34)
+[pistas]
+- `cos` es una función: primero sus paréntesis con `g` dentro y después se multiplica.
+- En la última falta un `*` entre el paréntesis y el 34.
+[comprueba]
+valor("h")
+valor("j")
+valor("k")
+valor("m")
+valor("n")
+[variantes]
+g = 2
+
+@ejercicio 1-6 medio
+titulo: Tu primer script
+origen: Manual 9.3
+[aprende]
+Un script se ejecuta de arriba abajo. En RStudio, Ctrl + Enter ejecuta la línea en la que estás y Ctrl + Alt + R el script entero.
+
+En R el producto no se sobrentiende. Si escribes `a(b + 1)`, R busca una función que se llame `a`. Hay que poner `a * (b + 1)`.
+[haz]
+Con `a = 1` y `b = 3`, calcula:
+
+1. `r1` = a(b + 1)
+2. `r2` = a^{3} + b^{3}
+3. `r3` = (a − b)·cos(3)
+4. `r4` = b / (a − 1)
+
+Mira cuánto vale `r4`. Al dividir entre cero, R no da error: devuelve `Inf`, infinito.
+[plantilla]
+a = 1
+b = 3
+
+# Una línea para cada resultado: r1, r2, r3 y r4
+
+[solucion]
+a = 1
+b = 3
+r1 = a * (b + 1)
+r2 = a^3 + b^3
+r3 = (a - b) * cos(3)
+r4 = b / (a - 1)
+[pistas]
+- Añade el `*` en todos los productos y respeta los paréntesis de la fórmula.
+- `r1 = a * (b + 1)` y `r4 = b / (a - 1)`.
+[comprueba]
+valor("r1")
+valor("r2")
+valor("r3")
+valor("r4")
+[variantes]
+a = 4; b = 2
+
+@ejercicio 1-7 medio
+titulo: El caudal de un río
+origen: Repaso del tramo
+[aprende]
+No hay nada nuevo de R: se trata de encadenar variables. Cada línea usa las anteriores, así que si cambias un dato arriba cambia todo lo de abajo.
+
+El caudal es el agua que pasa por una sección del río cada segundo: área por velocidad.
+[haz]
+Un río mide 42 m de ancho y 2.5 m de profundidad, y el agua va a 0.8 m/s.
+
+1. Guarda los datos en `ancho`, `profundidad` y `velocidad`.
+2. `area`: ancho por profundidad, en m².
+3. `caudal`: área por velocidad, en m³/s.
+4. `litros`: el caudal en litros por segundo. Un m³ son 1000 litros.
+5. `volumen_dia`: los hm³ que pasan en un día. Un día tiene 86400 segundos y un hm³ son 10^{6} m³.
+[plantilla]
+# 1) Datos (los decimales en R llevan punto, no coma)
+ancho = 42
+profundidad = ...
+velocidad = ...
+
+# 2) Área de la sección, en m2
+
+
+# 3) Caudal, en m3/s
+
+
+# 4) Caudal en litros por segundo
+
+
+# 5) Volumen que pasa en un día, en hm3
+
+[solucion]
+ancho = 42
+profundidad = 2.5
+velocidad = 0.8
+area = ancho * profundidad
+caudal = area * velocidad
+litros = caudal * 1000
+volumen_dia = caudal * 86400 / 10^6
+[pistas]
+- Usa siempre las variables, no los números: `area = ancho * profundidad`.
+- El volumen de un día es el caudal por 86400, y dividido entre `10^6` para pasarlo a hm³.
+[comprueba]
+valor("ancho")
+valor("profundidad")
+valor("velocidad")
+valor("area")
+valor("caudal")
+valor("litros")
+valor("volumen_dia")
+[variantes]
+ancho = 18; profundidad = 1.2; velocidad = 1.5

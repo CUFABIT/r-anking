@@ -1,0 +1,493 @@
+## Scripts como los que subiría un alumno. Formato:
+## @ejercicio vale            -> tiene que darse por bueno
+## @ejercicio falla mensaje   -> tiene que fallar y decir algo que contenga ese mensaje
+@1-1 vale
+r1 <- 5*2-3
+16^(1/2) -> r2
+r3 <- 2**3
+r4 <- abs(-12)
+r1; r2; r3; r4
+@1-1 falla escrito a mano
+r1 = 7
+r2 = sqrt(16)
+r3 = 2^3
+r4 = abs(-12)
+@1-1 falla debería valer 8
+r1 = (5 * 2) - 3
+r2 = sqrt(16)
+r3 = 2 * 3
+r4 = abs(-12)
+@1-1 falla '...' used in an incorrect context
+r1 = (5 * 2) - 3
+r2 = ...
+@1-2 falla R distingue mayúsculas
+Rio = "Tajo"
+longitud = 1007
+tipo_rio = class(Rio)
+tipo_longitud = class(longitud)
+metros = longitud * 1000
+@1-2 falla es texto y debería ser numérico
+rio = "Tajo"
+longitud = "1007"
+tipo_rio = class(rio)
+tipo_longitud = class(longitud)
+metros = 1007 * 1000
+@1-2 falla al cambiar `longitud`
+rio = "Tajo"
+longitud = 1007
+tipo_rio = class(rio)
+tipo_longitud = class(longitud)
+metros = 1007 * 1000
+@1-4 falla unexpected '='
+a = 10
+b? = 2
+@1-4 falla `g` vale NaN
+a = 10
+b = 2
+c = a+b
+f = a-c
+g = log(-abs(f))
+@1-4 falla invalid (do_set) left-hand side
+10 = a
+b = 2
+@1-6 falla could not find function "a"
+a = 1
+b = 3
+r1 = a(b + 1)
+@2-1 falla texto y debería ser numérico
+rios = c("Tajo", "Ebro", "Duero")
+km = c("1007", "930", "897")
+al_mediterraneo = c(F, T, F)
+cuantos = length(rios)
+@2-1 vale
+rios <- c("Tajo", "Ebro", "Duero")
+km <- c(1007, 930, 897)
+al_mediterraneo <- c(F, T, F)
+cuantos <- length(km)
+@2-2 vale
+s1 = seq(1, 20)
+s2 = (1:10) * 2
+s3 = rev(seq(2, 20, by = 2))
+s4 = seq(5, 100, 5)
+@2-2 falla otro orden
+s1 = 20:1
+s2 = seq(2, 20, 2)
+s3 = seq(20, 2, -2)
+s4 = seq(5, by=5, length.out=20)
+@2-4 falla tiene 1 elemento y debería tener 2
+x = c(2, 4, 5, 3, 1)
+segundo = x[2]
+dos_y_tres = x[2]
+del_tres_al_cinco = x[3:5]
+sin_el_cuarto = x[-4]
+@2-5 vale
+m <- c(38.5, 41, 44, 39, 42, 40, 37, 43, 45, 36, 40)
+s <- sum(m)
+p <- prod(m)
+r <- log(abs(p)^3) - s
+media <- s/length(m)
+@2-5 falla 10 números o más
+m = c(1, 2, 3)
+s = sum(m)
+p = prod(m)
+r = log(abs(p)^3) - s
+media = s / length(m)
+@2-5 falla Revisa los paréntesis
+m = c(38, 41, 44, 39, 42, 40, 37, 43, 45, 36)
+s = sum(m)
+p = prod(m)
+r = log(abs(p)^3 - s)
+media = s / length(m)
+@2-5 falla la práctica pide calcular la media con s y length
+m = c(38, 41, 44, 39, 42, 40, 37, 43, 45, 36)
+s = sum(m)
+p = prod(m)
+r = log(abs(p)^3) - s
+media = mean(m)
+length(m)
+@2-6 vale
+m = 40.5
+raiz = sqrt((-m)^2)
+@2-7 falla No encuentro `a10`
+a1 = 1
+a2 = 2 + a1
+suma10 = sum(1:10)
+pares = sum(seq(2, 20, 2))
+impares = sum(seq(1, 15, 2))
+@3-2 falla contiene TRUE/FALSE y se piden los valores
+edades = c(15, 25, 30, 12, 18, 41)
+mayores = edades >= 18
+cuantos = sum(mayores)
+menores = edades[edades < 18]
+@3-4 vale
+z = c(2, 4, 1, -1, 0, -1, 8, 10)
+ind = (z > 0) & (abs(z) < 4)
+dentro = z[which(ind)]
+cuantos = sum(ind)
+fuera = z[(z < 0) | (z > 7)]
+@3-5 falla debería ser TRUE o FALSE
+y = c(79, 1631, 1783, 1815, 1883, 1902, 1912, 1951, 1980, 1985, 1991, 2010)
+posteriores = y[y > 1920]
+antiguas = y[y < 1900]
+cuantas = length(y[y > 1900])
+@4-1 falla le falta la columna `granito`
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4), radio=c(11.1, 11.3, 11.9, 11.7))
+filas = nrow(rocas)
+@4-4 falla le falta la columna `masa`
+archivo = "https://x.org/piedras.txt"
+piedras = read.table(archivo, header=TRUE)
+n = nrow(piedras)
+masa_max = max(piedras$masa)
+@4-4 vale
+piedras <- read.csv("C:/Users/ana/Downloads/piedras.txt")
+n <- nrow(piedras)
+masa_max <- max(piedras$masa)
+@4-5 vale
+library(readxl)
+hoja_empresa <- read_excel("C:/Users/ana/Downloads/hoja_empresa (1).xlsx")
+View(hoja_empresa)
+columnas <- colnames(hoja_empresa)
+empleados <- nrow(hoja_empresa)
+edad_media <- mean(hoja_empresa$Age)
+sueldo_medio <- mean(hoja_empresa$`Annual Salary`)
+sueldo_max <- max(hoja_empresa$`Annual Salary`)
+@4-5 vale
+install.packages("xlsx")
+library(xlsx)
+hoja_empresa = read.xlsx("hoja_empresa.xlsx", sheetIndex=1)
+columnas = names(hoja_empresa)
+empleados = length(hoja_empresa$Age)
+edad_media = mean(hoja_empresa$Age)
+sueldo_medio = mean(hoja_empresa$Annual.Salary)
+sueldo_max = max(hoja_empresa$Annual.Salary)
+@4-5 vale
+hoja_empresa = read.csv2(file.choose())
+columnas = names(hoja_empresa)
+empleados = nrow(hoja_empresa)
+edad_media = mean(hoja_empresa$Age)
+sueldo_medio = mean(hoja_empresa$Annual.Salary)
+sueldo_max = max(hoja_empresa$Annual.Salary)
+@4-6 vale
+attach(hoja_empresa)
+edad_china = mean(Age[Country == "China"])
+edad_marketing = mean(Age[Department == "Marketing" & City == "Seattle"])
+n_marketing = nrow(subset(hoja_empresa, Department == "Marketing" & City == "Seattle"))
+@4-6 falla `edad_china` vale NaN
+edad_china = mean(hoja_empresa$Age[hoja_empresa$Country == "china"])
+edad_marketing = mean(hoja_empresa$Age[hoja_empresa$Department == "Marketing" & hoja_empresa$City == "Seattle"])
+n_marketing = sum(hoja_empresa$Department == "Marketing" & hoja_empresa$City == "Seattle")
+@4-8 vale
+y <- volcano_events$Year
+posteriores <- y > 1920
+antiguas <- y[y < 1900]
+cuantas <- length(which(y > 1900))
+indices <- y >= 1940 & y <= 2000
+nombres <- volcano_events$Name[indices]
+n_nombres <- sum(indices)
+@5-3 falla debería ser un factor
+animales = c("perro", "gato", "gato", "loro", "perro", "gato")
+f = animales
+clases = levels(factor(f))
+n_clases = 3
+frecuencias = table(f)
+mas_comun = "gato"
+@5-4 falla Los niveles de `f_estado` son
+estado = c("Bueno", "Moderado", "Malo", "Bueno", "Deficiente", "Bueno", "Muy bueno", "Moderado")
+niveles = c("Malo", "Deficiente", "Moderado", "Bueno", "Muy bueno")
+f_estado = factor(estado, ordered=TRUE)
+frecuencias = table(f_estado)
+es_ordinal = is.ordered(f_estado)
+aceptables = sum(f_estado >= "Bueno")
+@5-7 vale
+volcano.events = read.csv("volcano-events.csv", check.names=FALSE)
+y = volcano.events$Year
+indices = (1:length(y))[y >= 1940 & y <= 2000]
+nombres = volcano.events$Name[indices]
+f = as.factor(nombres)
+frecuencias = table(f)
+ordenada = sort(frecuencias, decreasing=TRUE)
+n_volcanes = length(unique(nombres))
+mas_activo = names(ordenada)[1]
+@5-8 falla debería valer
+indices_italia = grep("Italy", volcano.events$Country)
+nombres_italia = volcano.events$Name[indices_italia]
+volcanes_italia = length(nombres_italia)
+erupciones_etna = length(grep("Etna", volcano.events$Name))
+@6-1 falla le falta el título
+x = seq(0, 6.5, 0.1)
+y = sin(x)
+plot(x, y)
+@6-1 vale
+x = seq(0, 6.5, 0.1)
+y = sin(x)
+plot(y ~ x)
+title("Seno")
+@6-1 falla no dibuja los datos
+x = seq(0, 6.5, 0.1)
+y = sin(x)
+plot(y, main="Seno")
+@6-2 vale
+x = (0:65) / 10
+z = cos(x)
+plot(x, z, "l", col = 4, xlab = "", ylab = "")
+title(main = "Coseno", xlab = "x", ylab = "cos(x)")
+@6-3 vale
+x = seq(0, pi, 0.1)
+y = sin(x)
+z = cos(x)
+plot(x, y, type="l", ylim=c(-1, 1), main="Seno y coseno")
+lines(x, z, col="red", lty=2)
+abline(0, 0)
+legend("bottomleft", c("seno", "coseno"), lty=1:2, col=c("black", "red"))
+@6-3 falla Falta la recta horizontal
+x = seq(0, pi, 0.1)
+y = sin(x)
+z = cos(x)
+plot(x, y, type="l", ylim=c(-1, 1), main="Seno y coseno")
+lines(x, z, col="red", lty=2)
+legend("bottomleft", c("seno", "coseno"), lty=1:2, col=c("black", "red"))
+@6-4 falla has puesto `c(2, 1)` y se piden 1 fila y 2 columnas
+x = (0:65) / 10
+y = sin(x)
+z = cos(x)
+par(mfrow=c(2, 1))
+plot(x, y, main="Seno")
+plot(x, z, main="Coseno")
+@6-6 vale
+hist(hoja_empresa$`Annual Salary`[hoja_empresa$Country == "United States"], 10, main="Sueldos", xlab="Sueldo", ylab="n")
+sueldos_eeuu = hoja_empresa$`Annual Salary`[hoja_empresa$Country == "United States"]
+@6-6 falla nombres de los ejes
+sueldos_eeuu = hoja_empresa$`Annual Salary`[hoja_empresa$Country == "United States"]
+hist(sueldos_eeuu, main="Sueldos")
+@7-1 falla debería valer 27
+km_a_millas = function(km) { km * 0.621371 }
+cubo = function(x) { x * 3 }
+@7-1 falla no se ve nada
+km_a_millas = function(km) { km * 0.621371 }
+cubo = function(x) { r = x^3 }
+@7-2 falla debería ser una lista
+circulo = function(radio) {
+  area = pi * radio^2
+  perimetro = 2 * pi * radio
+  return(c(area, perimetro))
+}
+euros_a_dolares = function(euros, cambio=1.10) { euros * cambio }
+@7-3 falla unexpected 'else'
+nota = 6.2
+if (nota >= 5) {
+  resultado = "Aprobado"
+}
+else {
+  resultado = "Suspenso"
+}
+@7-3 falla al cambiar `nota` y `x`
+nota = 6.2
+if (nota > 5) {
+  resultado = "Aprobado"
+} else {
+  resultado = "Suspenso"
+}
+x = 3
+if (x >= 2 & x <= 4) { y = x^3 } else { y = x^2 }
+@7-4 vale
+es_par = function(n) n %% 2 == 0
+promedio = function(notas) {
+  if (mean(notas) < 5) {
+    print("Suspenso")
+  } else {
+    print("Aprobado")
+  }
+}
+diferencia = function(a, b) { if (a > b) a - b else b - a }
+@7-6 falla time limit
+i = 5
+while (i > 0) {
+  x = 3 * i
+}
+@7-7 falla da error
+cuenta_ceros = function(v) { length(v[v == 0]) }
+negativos = function(v) { v[w < 0] }
+grande = function(x, y) { pmax(x, y) }
+@7-9 vale
+productos = c()
+for (j in 1:3) for (k in 1:4) productos = c(productos, j * k)
+tabla = function(n) { for (k in 1:10) cat(n, "x", k, "=", n * k, "\n") }
+@7-10 falla debería mostrar
+plantas = read.table("plant-data.txt", header=TRUE, sep=",")
+verdes = plantas$nombre[plantas$tipo == "perenne" & plantas$color == "verde"]
+busca_plantas = function(datos, tipo, color) {
+  nombres = datos$nombre[datos$tipo == "perenne" & datos$color == "verde"]
+  for (i in nombres) print(paste("la planta", i, "es", tipo, "y tiene el follaje", color))
+}
+busca_plantas(plantas, "perenne", "verde")
+busca_plantas(plantas, "caduca", "rojo")
+@8-1 falla unexpected
+q = c(12.4, 15.1, 9.8, 22.6, 30.2, 18.7, 14.3, 11.9, 27.5, 16.0)
+s = sum(q)
+t = sqrt(20*(5+3)
+k = 2(t)
+@4-6 vale
+rm(list=ls())
+edad_china <- mean(hoja_empresa$Age[hoja_empresa$Country == "China"])
+m <- hoja_empresa[hoja_empresa$Department == "Marketing" & hoja_empresa$City == "Seattle", ]
+edad_marketing <- mean(m$Age)
+n_marketing <- nrow(m)
+@6-4 vale
+x = (0:65) / 10
+y = sin(x)
+z = cos(x)
+par(mfrow=c(1, 1))
+par(mfrow=c(1, 2))
+plot(x, y, main="Seno")
+plot(x, z, main="Coseno")
+par(mfrow=c(1, 1))
+@7-5 vale
+k <- 0
+for (i in 1:10) k <- k + i
+A <- c(3, 6, 9, 12)
+cuadrados <- c()
+for (a in A) cuadrados <- c(cuadrados, a^2)
+@7-5 falla escrito a mano
+k = 55
+A = c(3, 6, 9, 12)
+cuadrados = NULL
+for (i in 1:length(A)) {
+  cuadrados[i] = A[i]^2
+}
+@7-11 vale
+caudales <- c(12, 35, 150, 80, 19, 100, 20, 230)
+clasifica <- function(q) {
+  if (q >= 100) return("crecida")
+  if (q >= 20) return("normal")
+  "bajo"
+}
+clases <- c()
+for (q in caudales) clases <- c(clases, clasifica(q))
+frecuencias <- table(factor(clases))
+crecidas <- caudales[caudales >= 100]
+resumen <- function(v) list(media=mean(v), maximo=max(v), n=length(v))
+@8-1 vale
+q <- c(12.4, 15.1, 9.8, 22.6, 30.2, 18.7, 14.3, 11.9, 27.5, 16.0)
+s <- sum(q)
+p <- prod(q)
+r <- log(abs(p)**2) + s/2
+media <- s/length(q)
+raiz <- sqrt(-(-media^2))
+impares <- sum(seq(1, 99, by=2))
+cuenta <- seq(from=100, to=0, by=-5)
+altos <- q[which(q > media)]
+n_altos <- sum(q > media)
+sin_extremos <- q[q != max(q) & q != min(q)]
+u <- 20
+v <- u/4
+t <- sqrt(u*(v+3))
+k <- 2*t
+@8-2 vale
+library(readxl)
+volcano_events <- read_excel("C:/Users/ana/Downloads/volcano-events.xlsx")
+y <- volcano_events$Year
+siglo20 <- (y > 1900) & (y < 2001)
+n_siglo20 <- length(which(siglo20))
+nombres <- volcano_events$Name[which(y >= 1950)]
+ordenada <- sort(table(nombres), decreasing = TRUE)
+n_volcanes <- length(ordenada)
+volcanes_japon <- length(unique(volcano_events$Name[volcano_events$Country == "Japan"]))
+erupciones_merapi <- sum(volcano_events$Name == "Merapi")
+vei_medio <- mean(volcano_events$VEI, na.rm = T)
+mas_muertes <- volcano_events[which.max(volcano_events$Deaths), "Name"]
+pais_top <- names(sort(table(volcano_events$Country), decreasing = TRUE))[1]
+@8-2 falla `vei_medio` vale NA
+y = volcano.events$Year
+siglo20 = y >= 1901 & y <= 2000
+n_siglo20 = sum(siglo20)
+nombres = volcano.events$Name[y >= 1950]
+ordenada = sort(table(nombres))
+n_volcanes = length(levels(factor(nombres)))
+volcanes_japon = length(levels(factor(volcano.events$Name[grep("Japan", volcano.events$Country)])))
+erupciones_merapi = length(grep("Merapi", volcano.events$Name))
+vei_medio = mean(volcano.events$VEI)
+mas_muertes = volcano.events$Name[which.max(volcano.events$Deaths)]
+pais_top = names(which.max(table(volcano.events$Country)))
+@8-3 vale
+attach(hoja_empresa)
+sueldo_it_chicago <- mean(`Annual Salary`[Department == "IT" & City == "Chicago"])
+edad_vp_china <- mean(Age[`Job Title` == "Vice President" & Country == "China"])
+n_shanghai <- length(Age[City == "Shanghai"])
+sueldo_depto <- tapply(`Annual Salary`, factor(Department), mean)
+barplot(sueldo_depto, col=rainbow(7), main="Sueldos", xlab="Depto", ylab="Euros")
+edad_min_ciudad <- tapply(Age, City, FUN=min)
+sueldos_brasil <- `Annual Salary`[Country == "Brazil"]
+hist(sueldos_brasil, col="green", main="Brasil", xlab="Sueldo", ylab="Cuantos")
+por_pais <- table(Country)
+pie(por_pais, labels=names(por_pais), main="Paises")
+@8-4 vale
+a_fahrenheit <- function(celsius) celsius * 1.8 + 32
+entre <- function(v, minimo = 0, maximo = 10) { v[(v >= minimo) & (v <= maximo)] }
+suma_cuadrados <- 0
+for (i in seq(1, 20)) { suma_cuadrados <- suma_cuadrados + i**2 }
+volumen <- 400
+semanas <- 0
+while (volumen > 100) {
+  volumen <- volumen - 0.08 * volumen
+  semanas <- semanas + 1
+}
+etiqueta <- function(t) {
+  if (t < 10) { r <- "frio" } else if (t < 25) { r <- "templado" } else { r <- "calor" }
+  r
+}
+temperaturas <- c(4, 12, 25, 31, 9.9, 18, 24, 27, 10)
+etiquetas <- c()
+for (t in temperaturas) etiquetas <- c(etiquetas, etiqueta(t))
+frecuencias <- table(etiquetas)
+barplot(frecuencias, main = "Dias", col = "orange")
+@8-5 vale
+library(xlsx)
+hoja_empresa <- read.xlsx("hoja_empresa.xlsx", 1)
+ciudades <- c("Seattle", "Beijing", "Manaus", "Miami")
+resumen_ciudad <- function(datos, ciudad) {
+  d <- datos[datos$City == ciudad, ]
+  sueldo <- if (is.null(d$Annual.Salary)) d$`Annual Salary` else d$Annual.Salary
+  list(n = nrow(d), sueldo = mean(sueldo), edad = mean(d$Age))
+}
+medias <- c()
+for (ciudad in ciudades) medias[ciudad] <- mean(hoja_empresa$Annual.Salary[hoja_empresa$City == ciudad])
+mejor <- names(which.max(medias))
+grupo_edad <- function(edad) {
+  if (edad >= 50) return("mayor")
+  if (edad >= 35) return("medio")
+  return("joven")
+}
+grupos <- c()
+for (e in hoja_empresa$Age) grupos <- c(grupos, grupo_edad(e))
+f_grupos <- ordered(grupos, levels = c("joven", "medio", "mayor"))
+por_grupo <- table(f_grupos)
+sueldo_grupo <- tapply(hoja_empresa$Annual.Salary, f_grupos, mean)
+par(mfrow = c(1, 2))
+barplot(por_grupo, main = "Empleados")
+barplot(sueldo_grupo, main = "Sueldo", col = "gray")
+@8-5 falla Los niveles de `f_grupos` son
+ciudades = c("Seattle", "Beijing", "Manaus", "Miami")
+resumen_ciudad = function(datos, ciudad) {
+  d = datos[datos$City == ciudad, ]
+  return(list(nrow(d), mean(d$`Annual Salary`), mean(d$Age)))
+}
+medias = NULL
+for (i in 1:length(ciudades)) medias[i] = resumen_ciudad(hoja_empresa, ciudades[i])[[2]]
+mejor = ciudades[which.max(medias)]
+grupo_edad = function(edad) { if (edad < 35) "joven" else if (edad < 50) "medio" else "mayor" }
+grupos = NULL
+for (i in 1:nrow(hoja_empresa)) grupos[i] = grupo_edad(hoja_empresa$Age[i])
+f_grupos = factor(grupos, ordered=TRUE)
+por_grupo = table(f_grupos)
+sueldo_grupo = tapply(hoja_empresa$`Annual Salary`, f_grupos, mean)
+par(mfrow=c(1, 2))
+barplot(por_grupo, main="Empleados")
+barplot(sueldo_grupo, main="Sueldo")
+@4-4 falla used without hex digits
+piedras = read.table("C:\Users\ana\piedras.txt", header=TRUE, sep=",")
+n = nrow(piedras)
+@6-4 falla para «Coseno»
+x = (0:65) / 10
+par(mfrow=c(1, 2))
+plot(x, sin(x), main="Seno")
+plot(x, tan(x), main="Coseno")

@@ -1,0 +1,8 @@
+# Datos y sesiones de R
+.Rhistory
+.RData
+.Rproj.user/
+# Cosas del sistema y del editor
+.DS_Store
+Thumbs.db
+.claude/

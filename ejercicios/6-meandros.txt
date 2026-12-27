@@ -1,0 +1,351 @@
+@nivel 6
+nombre: Meandros
+tema: Gráficos
+texto: Elegir la gráfica adecuada, ponerle título y ejes y dibujar encima.
+
+@ejercicio 6-1 corto
+titulo: Tu primera gráfica
+origen: Manual 6.5
+[aprende]
+`plot(x, y)` dibuja un punto por cada pareja de valores. Con `main` le pones título:
+
+    plot(x, y, main="Mi título")
+
+En RStudio la gráfica sale en la pestaña Plots.
+[haz]
+1. `x`: los números de 0 a 6.5, de 0.1 en 0.1.
+2. `y`: el seno de `x`.
+3. Dibuja `y` frente a `x` con un título.
+[plantilla]
+x = ...
+y = ...
+
+# Gráfica con título
+
+[solucion]
+x = (0:65) / 10
+y = sin(x)
+plot(x, y, main="Función seno")
+[pistas]
+- `x` sale con `seq(0, 6.5, 0.1)` o con `(0:65) / 10`.
+- `plot(x, y, main="Función seno")`: primero lo horizontal, luego lo vertical.
+[comprueba]
+valor("x")
+valor("y")
+grafico("plot", titulo=TRUE)
+
+@ejercicio 6-2 corto
+titulo: Línea, color y ejes
+origen: Manual 6.6
+[aprende]
+Opciones de `plot` que se usan siempre:
+
+- `type="l"`: línea en vez de puntos. `"b"` son las dos cosas.
+- `col="red"`: color. `lwd=2`: grosor.
+- `lty=2`: línea discontinua.
+- `xlab` e `ylab`: nombres de los ejes.
+[haz]
+Dibuja el coseno de `x` en una sola gráfica que tenga:
+
+1. Una línea en vez de puntos.
+2. El color que quieras, menos el negro de siempre.
+3. Título y nombre en los dos ejes.
+[plantilla]
+x = (0:65) / 10
+z = cos(x)
+
+plot(x, z)
+[solucion]
+x = (0:65) / 10
+z = cos(x)
+plot(x, z, type="l", col="blue", main="Función coseno", xlab="x", ylab="cos(x)")
+[pistas]
+- Todas las opciones van dentro del mismo `plot()`, separadas por comas.
+- Añade `type="l", col="blue", main="...", xlab="...", ylab="..."`.
+[comprueba]
+grafico("plot", titulo=TRUE, ejes=TRUE, igual="type", pon="col", texto="La gráfica es una línea de color con título y ejes")
+
+@ejercicio 6-3 medio
+titulo: Dos curvas y una leyenda
+origen: Manual 6.8
+[aprende]
+`plot()` abre una gráfica nueva. Otras funciones dibujan encima de la que ya hay:
+
+- `lines(x, z)`: otra línea.
+- `abline(h=0)`: una recta horizontal. Con `v=2`, vertical.
+- `legend(x, y, legend=c("a", "b"), col=..., lty=...)`: una leyenda.
+
+El seno va de 0 a 1 en este tramo y el coseno llega a −1. Con `ylim=c(-1, 1)` caben los dos.
+[haz]
+1. Dibuja el seno con una línea, con título y con `ylim=c(-1, 1)`.
+2. Añade el coseno con `lines`, en otro color y con línea discontinua (`lty=2`).
+3. Añade una recta horizontal en 0.
+4. Añade una leyenda con los nombres de las dos curvas.
+[plantilla]
+x = seq(0, pi, 0.1)
+y = sin(x)
+z = cos(x)
+
+# 1) Seno
+
+
+# 2) Coseno encima
+
+
+# 3) Recta horizontal en 0
+
+
+# 4) Leyenda
+
+[solucion]
+x = seq(0, pi, 0.1)
+y = sin(x)
+z = cos(x)
+plot(x, y, type="l", ylim=c(-1, 1), main="Seno y coseno")
+lines(x, z, col="blue", lty=2)
+abline(h=0)
+legend(x=0, y=-0.5, legend=c("sin(x)", "cos(x)"), lty=c(1, 2), col=c("black", "blue"))
+[pistas]
+- El orden importa: primero `plot()` y después todo lo que va encima.
+- En la leyenda, los colores y los tipos de línea van en el mismo orden que los nombres: `lty=c(1, 2), col=c("black", "blue")`.
+[comprueba]
+grafico("plot", titulo=TRUE, igual=c("type", "ylim"), texto="El seno está dibujado con línea, título y límites")
+grafico("lines", pon="col", igual="lty", texto="El coseno está encima, en otro color y discontinuo")
+recta(0)
+leyenda(2)
+
+@ejercicio 6-4 medio
+titulo: Dos gráficas en una ventana
+origen: Manual 6.7
+[aprende]
+`par(mfrow=c(filas, columnas))` divide la ventana. Las siguientes gráficas van llenando los huecos.
+
+    par(mfrow=c(2, 1))   # 2 filas y 1 columna
+
+Para volver a una sola gráfica: `par(mfrow=c(1, 1))`.
+[haz]
+1. Divide la ventana en 1 fila y 2 columnas.
+2. Dibuja a la izquierda el seno, con título.
+3. Dibuja a la derecha el coseno, con título.
+[plantilla]
+x = (0:65) / 10
+y = sin(x)
+z = cos(x)
+
+# 1) Una fila y dos columnas
+
+
+# 2) Seno
+
+
+# 3) Coseno
+
+[solucion]
+x = (0:65) / 10
+y = sin(x)
+z = cos(x)
+par(mfrow=c(1, 2))
+plot(x, y, main="Seno")
+plot(x, z, main="Coseno")
+[pistas]
+- Primero las filas y luego las columnas: `par(mfrow=c(1, 2))`.
+- `par` va antes que los dos `plot`.
+[comprueba]
+paneles(1, 2)
+grafico("plot", n=1, titulo=TRUE, texto="El seno está dibujado y con título")
+grafico("plot", n=2, titulo=TRUE, texto="El coseno está dibujado y con título")
+
+@ejercicio 6-5 corto
+titulo: Barras y pastel
+origen: Manual 6.9
+[aprende]
+Los diagramas de barras y los circulares se hacen con una tabla de frecuencias, no con los datos en bruto:
+
+    barplot(table(x))
+    pie(table(x))
+[haz]
+`x` son 100 números aleatorios entre 0 y 5.
+
+1. `frecuencias`: la tabla de frecuencias de `x`.
+2. Un diagrama de barras con título.
+3. Un diagrama circular con título.
+[plantilla]
+set.seed(123)
+x = rbinom(100, 5, 0.3)
+
+frecuencias = ...
+
+# Barras
+
+
+# Circular
+
+[solucion]
+set.seed(123)
+x = rbinom(100, 5, 0.3)
+frecuencias = table(x)
+barplot(frecuencias, main="Frecuencias")
+pie(frecuencias, main="Reparto")
+[pistas]
+- Las dos gráficas reciben `frecuencias`, no `x`.
+- El título se pone igual en todas: `main="..."`.
+[comprueba]
+valor("frecuencias")
+grafico("barplot", titulo=TRUE)
+grafico("pie", titulo=TRUE)
+[variantes]
+x = c(1, 1, 2, 3, 3, 3)
+
+@ejercicio 6-6 medio
+titulo: Histograma de sueldos
+origen: Práctica 5, ejercicios 7 y 8
+[aprende]
+`hist(x)` reparte los datos en intervalos y cuenta cuántos caen en cada uno. Sirve para ver cómo se distribuye una variable numérica.
+
+Con `breaks=10` le pides unos 10 intervalos. El título y los ejes van como en `plot`: `main`, `xlab` e `ylab`.
+[haz]
+1. `sueldos_eeuu`: los sueldos de los empleados de United States.
+2. Un histograma de esos sueldos con título y nombre en los dos ejes.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1) Sueldos de Estados Unidos
+sueldos_eeuu = ...
+
+# 2) Histograma con título y ejes
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+sueldos_eeuu = hoja_empresa$`Annual Salary`[hoja_empresa$Country == "United States"]
+hist(sueldos_eeuu, main="Sueldos en Estados Unidos", xlab="Sueldo anual", ylab="Empleados")
+[pistas]
+- Filtra igual que en el Embalse: la columna del sueldo y, dentro de los corchetes, la condición sobre `Country`.
+- `hist(sueldos_eeuu, main="...", xlab="...", ylab="...")`.
+[comprueba]
+valor("sueldos_eeuu")
+grafico("hist", titulo=TRUE, ejes=TRUE, texto="El histograma está bien, con título y ejes")
+[datos]
+empresa
+
+@ejercicio 6-7 medio
+titulo: Comparar con cajas y bigotes
+origen: Manual 6.11
+[aprende]
+`boxplot(a, b)` pone una caja por cada vector. La caja contiene la mitad central de los datos y la línea gruesa es la mediana. Los puntos sueltos son valores atípicos.
+
+Con `names=c("A", "B")` pones nombre a cada caja.
+[haz]
+1. `mediana1` y `mediana2`: la mediana de cada grupo.
+2. Un `boxplot` con los dos grupos juntos que tenga nombre en cada caja, título y nombre en el eje vertical.
+[plantilla]
+set.seed(1)
+grupo1 = rnorm(50, mean=20, sd=4)
+grupo2 = rnorm(50, mean=25, sd=5)
+
+mediana1 = ...
+mediana2 = ...
+
+# Los dos grupos en el mismo gráfico
+
+[solucion]
+set.seed(1)
+grupo1 = rnorm(50, mean=20, sd=4)
+grupo2 = rnorm(50, mean=25, sd=5)
+mediana1 = median(grupo1)
+mediana2 = median(grupo2)
+boxplot(grupo1, grupo2, names=c("Grupo 1", "Grupo 2"), main="Comparación de grupos", ylab="Valores", col=c("lightblue", "salmon"))
+[pistas]
+- Los dos vectores van en el mismo `boxplot()`, uno detrás de otro.
+- `boxplot(grupo1, grupo2, names=c("Grupo 1", "Grupo 2"), main="...", ylab="...")`.
+[comprueba]
+valor("mediana1")
+valor("mediana2")
+grafico("boxplot", titulo=TRUE, pon=c("names", "ylab"), texto="Las dos cajas están bien, con nombres, título y eje")
+
+@ejercicio 6-8 largo
+titulo: La empresa en gráficas
+origen: Práctica 5, ejercicios 3 a 6 y 10
+[aprende]
+Primero se calcula y luego se dibuja lo calculado. El resultado de `tapply` o de `table` se pasa tal cual a `barplot` o a `pie`.
+
+Si los nombres no caben bajo las barras, `las=2` los pone en vertical y `cex.names=0.7` los hace más pequeños.
+[haz]
+1. `sueldo_ciudad`: la media de sueldo en función de la ciudad.
+2. Una gráfica circular de `sueldo_ciudad`, con título.
+3. `edad_depto`: la media de edad en función del departamento.
+4. Una gráfica de barras de `edad_depto`, con título y nombre en los ejes.
+5. `empleados_depto`: la cantidad de empleados en cada departamento.
+6. Una gráfica de barras de `empleados_depto`, con título y nombre en los ejes.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1 y 2) Sueldo medio por ciudad y gráfica circular
+
+
+# 3 y 4) Edad media por departamento y gráfica de barras
+
+
+# 5 y 6) Empleados por departamento y gráfica de barras
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+sueldo_ciudad = tapply(hoja_empresa$`Annual Salary`, hoja_empresa$City, mean)
+pie(sueldo_ciudad, main="Sueldo medio por ciudad")
+edad_depto = tapply(hoja_empresa$Age, hoja_empresa$Department, mean)
+barplot(edad_depto, main="Edad media por departamento", xlab="Departamento", ylab="Edad", las=2, cex.names=0.6)
+empleados_depto = table(hoja_empresa$Department)
+barplot(empleados_depto, main="Empleados por departamento", xlab="Departamento", ylab="Empleados", las=2, cex.names=0.6)
+[pistas]
+- Los cálculos son los mismos del ejercicio 5-9: dos `tapply` y un `table`.
+- `barplot(edad_depto, main="...", xlab="...", ylab="...")`. No hace falta indicar los nombres: ya van en el resultado.
+[comprueba]
+valor("sueldo_ciudad")
+grafico("pie", titulo=TRUE, texto="La gráfica circular representa el sueldo por ciudad")
+valor("edad_depto")
+grafico("barplot", n=1, titulo=TRUE, ejes=TRUE, texto="Las barras de la edad media están bien")
+valor("empleados_depto")
+grafico("barplot", n=2, titulo=TRUE, ejes=TRUE, texto="Las barras de empleados están bien")
+[datos]
+empresa
+
+@ejercicio 6-9 corto
+titulo: Una superficie en colores
+origen: Manual 6.12
+[aprende]
+Los gráficos en 3D se usan poco, pero conviene haberlos visto una vez.
+
+- `outer(x, y, f)` calcula `f` para todas las combinaciones de `x` e `y`.
+- `image(x, y, z)` lo pinta en colores.
+- `contour(x, y, z, add=TRUE)` dibuja encima las líneas de nivel, como en un mapa topográfico.
+[haz]
+1. `z`: aplica `f` a todas las combinaciones de `x` e `y`, con `outer`.
+2. Dibuja la superficie con `image`.
+3. Añade encima las líneas de nivel con `contour`.
+[plantilla]
+x = seq(-1, 1, 0.05)
+y = seq(-1, 1, 0.05)
+f = function(x, y) cos(y) / (1 + x^2)
+
+z = ...
+
+# Superficie en colores
+
+
+# Líneas de nivel encima
+
+[solucion]
+x = seq(-1, 1, 0.05)
+y = seq(-1, 1, 0.05)
+f = function(x, y) cos(y) / (1 + x^2)
+z = outer(x, y, f)
+image(x, y, z)
+contour(x, y, z, add=TRUE)
+[pistas]
+- La función va sin paréntesis: `outer(x, y, f)`.
+- Sin `add=TRUE`, `contour` abre una gráfica nueva en lugar de dibujar encima.
+[comprueba]
+valor("z")
+grafico("image", datos=FALSE, texto="La superficie está pintada")
+grafico("contour", datos=FALSE, igual="add", texto="Las líneas de nivel van encima")
+[variantes]
+x = seq(-2, 2, 0.1)

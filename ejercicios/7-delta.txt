@@ -1,0 +1,551 @@
+@nivel 7
+nombre: Delta
+tema: Funciones, if y bucles
+texto: El camino se divide. Escribir tus propias funciones, decidir con if y repetir con bucles.
+
+@ejercicio 7-1 corto
+titulo: Tu primera función
+origen: Manual 8.1 y 9.4
+[aprende]
+Una función es un trozo de código con nombre que puedes usar muchas veces:
+
+    doble = function(x) {
+      return(x * 2)
+    }
+    doble(4)      # 8
+
+`x` es el argumento: lo que le das. `return()` dice qué devuelve.
+[haz]
+1. `km_a_millas(km)`: pasa kilómetros a millas. Una milla sale de multiplicar los km por 0.621371.
+2. `cubo(x)`: devuelve `x` elevado a 3.
+[plantilla]
+km_a_millas = function(km) {
+  ...
+}
+
+cubo = ...
+
+# Pruébalas: deberían dar 6.21371 y 27
+km_a_millas(10)
+cubo(3)
+[solucion]
+km_a_millas = function(km) {
+  return(km * 0.621371)
+}
+cubo = function(x) {
+  return(x^3)
+}
+km_a_millas(10)
+cubo(3)
+[pistas]
+- Dentro de las llaves usa el nombre del argumento, no un número: `return(km * 0.621371)`.
+- La segunda es igual que la primera: `cubo = function(x) { return(x^3) }`.
+[comprueba]
+funcion("km_a_millas", list(10), list(0), list(c(1, 42.195)))
+funcion("cubo", list(3), list(-2), list(c(1, 2, 3)))
+
+@ejercicio 7-2 corto
+titulo: Devolver varios resultados
+origen: Manual 8.3 y 8.4
+[aprende]
+Si una función acaba en una asignación, al llamarla no se ve nada: falta el `return()`. Para devolver varias cosas, mételas en una lista: `return(list(a, b))`.
+
+Un argumento puede tener un valor por defecto, que se usa si no lo escribes:
+
+    producto = function(x, y=1) { x * y }
+[haz]
+1. `circulo(radio)` calcula bien, pero no devuelve nada. Haz que devuelva una lista con el área y el perímetro, en ese orden.
+2. `euros_a_dolares(euros, cambio)`: multiplica los euros por el cambio. Si no se indica el cambio, vale 1.10.
+[plantilla]
+circulo = function(radio) {
+  area = pi * radio^2
+  perimetro = 2 * pi * radio
+}
+
+euros_a_dolares = ...
+
+# Pruébalas
+circulo(5)
+euros_a_dolares(50)
+euros_a_dolares(50, cambio=1.2)
+[solucion]
+circulo = function(radio) {
+  area = pi * radio^2
+  perimetro = 2 * pi * radio
+  return(list(area, perimetro))
+}
+euros_a_dolares = function(euros, cambio=1.10) {
+  return(euros * cambio)
+}
+circulo(5)
+euros_a_dolares(50)
+euros_a_dolares(50, cambio=1.2)
+[pistas]
+- En `circulo` solo falta una línea al final, antes de la llave: `return(list(area, perimetro))`.
+- El valor por defecto se pone al definir la función: `function(euros, cambio=1.10)`.
+[comprueba]
+funcion("circulo", list(5), list(1))
+funcion("euros_a_dolares", list(50), list(50, cambio=1.2))
+
+@ejercicio 7-3 corto
+titulo: if y else
+origen: Manual 8.5 y 9.5
+[aprende]
+`if` ejecuta un bloque solo si la condición es verdadera. `else` dice qué hacer si no lo es:
+
+    if (x > 0) {
+      signo = "positivo"
+    } else {
+      signo = "negativo"
+    }
+
+El `else` va en la misma línea que la llave que cierra el `if`. Si lo bajas, R da error.
+[haz]
+1. Arregla el primer `if`: `resultado` debe ser Aprobado con un 5 o más y Suspenso si no.
+2. Escribe otro `if`: si `x` está entre 2 y 4, ambos incluidos, `y` vale x^{3}. Si no, vale x^{2}.
+[plantilla]
+nota = 6.2
+if (nota > 5) {
+  resultado = "Aprobado"
+}
+else {
+  resultado = "Suspenso"
+}
+
+x = 3
+# Tu if: calcula y
+
+[solucion]
+nota = 6.2
+if (nota >= 5) {
+  resultado = "Aprobado"
+} else {
+  resultado = "Suspenso"
+}
+x = 3
+if (x >= 2 & x <= 4) {
+  y = x^3
+} else {
+  y = x^2
+}
+[pistas]
+- En el primero hay dos fallos: la posición del `else` y qué pasa con un 5 justo.
+- La condición del segundo es `x >= 2 & x <= 4`.
+[comprueba]
+valor("resultado")
+valor("y")
+[variantes]
+nota = 5; x = 5
+nota = 4.9; x = 2
+nota = 3; x = 4
+
+@ejercicio 7-4 medio
+titulo: Funciones que deciden
+origen: Manual 8.5 y 9.5
+[aprende]
+Dentro de una función puedes poner un `if`. Según lo que reciba, devolverá una cosa u otra.
+
+Y a veces ni hace falta: una comparación ya es `TRUE` o `FALSE`, así que `function(n) { n > 0 }` es una función completa.
+[haz]
+1. `es_par(n)`: devuelve `TRUE` si `n` es par y `FALSE` si no.
+2. `promedio(notas)`: calcula la media de las notas y devuelve Suspenso si es menor que 5 y Aprobado si no.
+3. `diferencia(a, b)`: devuelve la resta del mayor menos el menor, siempre en positivo, usando `if`.
+[plantilla]
+es_par = function(n) {
+
+}
+
+promedio = function(notas) {
+
+}
+
+diferencia = function(a, b) {
+
+}
+
+# Pruébalas
+es_par(7)
+promedio(c(5.0, 6.0, 2.0, 7.5, 3.6))
+diferencia(3, 10)
+[solucion]
+es_par = function(n) {
+  return(n %% 2 == 0)
+}
+promedio = function(notas) {
+  media = mean(notas)
+  if (media < 5) {
+    return("Suspenso")
+  } else {
+    return("Aprobado")
+  }
+}
+diferencia = function(a, b) {
+  if (a > b) {
+    return(a - b)
+  } else {
+    return(b - a)
+  }
+}
+es_par(7)
+promedio(c(5.0, 6.0, 2.0, 7.5, 3.6))
+diferencia(3, 10)
+[pistas]
+- Un número es par si `n %% 2 == 0`, y eso ya es `TRUE` o `FALSE`.
+- En `promedio`, primero guarda la media y luego decide con `if (media < 5)`.
+[comprueba]
+funcion("es_par", list(7), list(10), list(0))
+funcion("promedio", list(c(5, 6, 2, 7.5, 3.6)), list(c(1, 9, 8, 7.5, 6.4)), list(c(5, 5)))
+funcion("diferencia", list(3, 10), list(10, 3), list(4, 4))
+
+@ejercicio 7-5 corto
+titulo: El bucle for
+origen: Manual 8.7
+[aprende]
+`for` repite un bloque una vez por cada elemento de un vector:
+
+    for (i in 1:3) {
+      print(i * 2)
+    }
+
+Para acumular una suma, la variable empieza en 0 antes del bucle. Para guardar resultados, se crea un vector vacío con `NULL` y se rellena posición a posición: `res[i] = ...`
+[haz]
+1. `k`: la suma de los números del 1 al 10, sumando uno en cada vuelta.
+2. `cuadrados`: el cuadrado de cada elemento de `A`, guardado posición a posición.
+[plantilla]
+# 1) Suma del 1 al 10
+k = 0
+for (i in 1:10) {
+  ...
+}
+k
+
+# 2) Cuadrados de A
+A = c(3, 6, 9, 12)
+cuadrados = NULL
+for (i in 1:length(A)) {
+  ...
+}
+cuadrados
+[solucion]
+k = 0
+for (i in 1:10) {
+  k = k + i
+}
+k
+A = c(3, 6, 9, 12)
+cuadrados = NULL
+for (i in 1:length(A)) {
+  cuadrados[i] = A[i]^2
+}
+cuadrados
+[pistas]
+- En cada vuelta `k` pasa a valer lo que valía más `i`.
+- En el segundo, `i` es la posición: `cuadrados[i] = A[i]^2`.
+[comprueba]
+valor("k")
+valor("cuadrados")
+usa("for")
+[variantes]
+A = c(1, 5, 2)
+
+@ejercicio 7-6 corto
+titulo: El bucle while
+origen: Manual 8.8 y 9.7
+[aprende]
+`while` repite mientras la condición sea verdadera. Algo dentro del bucle tiene que cambiar para que un día sea falsa. Si no, no acaba nunca y hay que pararlo con Esc.
+
+Dentro de un bucle, para ver algo en la consola hace falta `print()`.
+[haz]
+1. El primer bucle no termina. Arréglalo para que muestre 15, 12, 9, 6 y 3.
+2. Escribe otro `while` que muestre con `print` los números pares desde 2 hasta `n`.
+[plantilla]
+# 1) Arregla este bucle
+i = 5
+while (i > 0) {
+  print(3 * i)
+}
+
+# 2) Pares de 2 a n
+n = 10
+
+[solucion]
+i = 5
+while (i > 0) {
+  print(3 * i)
+  i = i - 1
+}
+n = 10
+i = 2
+while (i <= n) {
+  print(i)
+  i = i + 2
+}
+[pistas]
+- Al primero le falta que `i` baje de uno en uno: `i = i - 1`.
+- Para los pares, empieza con `i = 2` y súmale 2 en cada vuelta mientras `i <= n`.
+[comprueba]
+imprime("La consola muestra 15, 12, 9, 6, 3 y después los pares")
+usa("while")
+[variantes]
+n = 14
+
+@ejercicio 7-7 medio
+titulo: Funciones que filtran
+origen: Manual 8.2 y 9.4
+[aprende]
+Una función puede recibir un vector entero, filtrarlo y devolver lo que quede. Dentro se usa lo mismo que en los Rápidos: `v[condición]`.
+
+También puedes cambiar solo unos elementos: con `ind = y > x`, la línea `x[ind] = y[ind]` cambia las posiciones donde `y` es mayor.
+[haz]
+1. `cuenta_ceros(v)`: cuántos ceros hay en `v`.
+2. `negativos(v)`: los elementos negativos de `v`.
+3. `grande(x, y)`: compara dos vectores y devuelve, en cada posición, el valor más grande.
+[plantilla]
+cuenta_ceros = function(v) {
+
+}
+
+negativos = function(v) {
+
+}
+
+grande = function(x, y) {
+
+}
+
+# Pruébalas
+cuenta_ceros(c(0, 3, 0, 5, 0))
+negativos(c(3, -1, 0, -7, 2))
+grande(1:5, c(1, 6, 2, 7, 3))
+[solucion]
+cuenta_ceros = function(v) {
+  ceros = v[v == 0]
+  return(length(ceros))
+}
+negativos = function(v) {
+  return(v[v < 0])
+}
+grande = function(x, y) {
+  ind = y > x
+  x[ind] = y[ind]
+  return(x)
+}
+cuenta_ceros(c(0, 3, 0, 5, 0))
+negativos(c(3, -1, 0, -7, 2))
+grande(1:5, c(1, 6, 2, 7, 3))
+[pistas]
+- Para contar los ceros, filtra con `v == 0` y usa `length()`.
+- En `grande`, después de cambiar los valores hay que devolver el vector entero: `return(x)`.
+[comprueba]
+funcion("cuenta_ceros", list(c(0, 3, 0, 5, 0)), list(c(1, 2)))
+funcion("negativos", list(c(3, -1, 0, -7, 2)), list(c(1, 2)))
+funcion("grande", list(1:5, c(1, 6, 2, 7, 3)), list(c(9, 1), c(3, 4)))
+
+@ejercicio 7-8 medio
+titulo: Repetir hasta que se cumpla
+origen: Manual 8.9 y 9.7
+[aprende]
+`repeat` no tiene condición: repite sin parar hasta encontrar un `break`, que suele ir dentro de un `if`:
+
+    repeat {
+      i = i + 1
+      if (i > 10) { break }
+    }
+
+Para contar vueltas, pon un contador a 0 antes del bucle y súmale 1 dentro.
+[haz]
+1. Con `repeat` y `break`: `i` empieza en 1, sube de uno en uno y sale del bucle cuando pasa de 10.
+2. Con `while`: haz la raíz cuadrada de `x` una y otra vez mientras `x` sea mayor o igual que `limite`. Guarda en `vueltas` cuántas raíces has hecho.
+[plantilla]
+# 1) repeat y break
+i = 1
+
+
+# 2) Raíces sucesivas
+x = 2
+limite = 1.01
+vueltas = 0
+
+[solucion]
+i = 1
+repeat {
+  i = i + 1
+  if (i > 10) {
+    break
+  }
+}
+x = 2
+limite = 1.01
+vueltas = 0
+while (x >= limite) {
+  x = sqrt(x)
+  vueltas = vueltas + 1
+}
+[pistas]
+- En el `repeat`, primero suma 1 y después comprueba si ya te has pasado.
+- En el `while` hay dos líneas dentro: `x = sqrt(x)` y `vueltas = vueltas + 1`.
+[comprueba]
+valor("i")
+valor("x")
+valor("vueltas")
+usa("repeat", "break", "while")
+[variantes]
+limite = 1.2
+
+@ejercicio 7-9 medio
+titulo: Tablas de multiplicar
+origen: Manual 9.6
+[aprende]
+Un bucle puede ir dentro de otro. Por cada vuelta del de fuera, el de dentro da todas las suyas.
+
+Para ir añadiendo resultados al final de un vector: `res = c(res, nuevo)`.
+
+`paste("a", 3, "b")` une textos y números en una sola frase: `"a 3 b"`.
+[haz]
+1. `productos`: con dos bucles, uno dentro de otro, guarda j·k para `j` de 1 a 3 (el de fuera) y `k` de 1 a 4 (el de dentro).
+2. `tabla(n)`: una función que muestra la tabla de multiplicar de `n`, del 1 al 10, con una línea para cada producto: `3 x 1 = 3`, `3 x 2 = 6`…
+[plantilla]
+# 1) Un bucle dentro de otro
+productos = NULL
+
+
+# 2) La tabla de un número
+tabla = function(n) {
+
+}
+
+tabla(3)
+[solucion]
+productos = NULL
+for (j in 1:3) {
+  for (k in 1:4) {
+    productos = c(productos, j * k)
+  }
+}
+tabla = function(n) {
+  for (k in 1:10) {
+    print(paste(n, "x", k, "=", n * k))
+  }
+}
+tabla(3)
+[pistas]
+- `productos = c(productos, j * k)` va dentro del bucle de dentro. Al final tiene 12 elementos.
+- En la función, un `for` de 1 a 10 con `print(paste(n, "x", k, "=", n * k))`.
+[comprueba]
+valor("productos")
+funcion("tabla", list(3), list(7))
+usa("for")
+
+@ejercicio 7-10 largo
+titulo: Buscar plantas
+origen: Manual 9.8
+[aprende]
+Una función también puede recibir una tabla entera. Dentro se usa como siempre: `datos$columna`.
+
+Un `for` puede recorrer textos directamente: `for (i in nombres)` da en cada vuelta un nombre.
+[haz]
+La tabla `plantas` tiene las columnas `nombre`, `tipo`, `color` y `altura`.
+
+1. `verdes`: los nombres de las plantas perennes de color verde.
+2. `busca_plantas(datos, tipo, color)`: una función que busca las plantas de ese tipo y ese color y muestra una frase por cada una, exactamente así:
+
+    la planta pino es perenne y tiene el follaje verde
+
+3. Úsala para mostrar las perennes verdes y después las caducas de color rojo.
+[plantilla]
+plantas = read.table("{{datos}}/plant-data.txt", header=TRUE, sep=",")
+
+# 1) Nombres de las perennes verdes
+verdes = ...
+
+# 2) Función general
+busca_plantas = function(datos, tipo, color) {
+
+}
+
+# 3) Dos búsquedas
+
+[solucion]
+plantas = read.table("{{datos}}/plant-data.txt", header=TRUE, sep=",")
+verdes = plantas$nombre[plantas$tipo == "perenne" & plantas$color == "verde"]
+busca_plantas = function(datos, tipo, color) {
+  nombres = datos$nombre[datos$tipo == tipo & datos$color == color]
+  for (i in nombres) {
+    frase = paste("la planta", i, "es", tipo, "y tiene el follaje", color)
+    print(frase)
+  }
+}
+busca_plantas(plantas, "perenne", "verde")
+busca_plantas(plantas, "caduca", "rojo")
+[pistas]
+- Empieza copiando la línea de `verdes` dentro de la función y cambia los textos fijos por los argumentos `tipo` y `color`.
+- La frase: `paste("la planta", i, "es", tipo, "y tiene el follaje", color)`. Después, `print(frase)`.
+[comprueba]
+valor("verdes")
+funcion("busca_plantas", list(ctx$s$plantas, "perenne", "verde"), list(ctx$s$plantas, "caduca", "amarillo"))
+imprime("La consola muestra las perennes verdes y las caducas rojas")
+[datos]
+archivos
+
+@ejercicio 7-11 largo
+titulo: Clasificar caudales
+origen: Repaso del tramo
+[aprende]
+Para más de dos casos se encadenan: `if (...) { } else if (...) { } else { }`. R prueba las condiciones en orden y se queda con la primera que se cumple.
+
+El patrón «función que clasifica uno, bucle que los recorre todos y tabla que los cuenta» sale constantemente.
+[haz]
+1. `clasifica(q)`: devuelve bajo si el caudal es menor que 20, normal si es menor que 100 y crecida si es 100 o más.
+2. `clases`: con un `for`, el resultado de `clasifica` para cada elemento de `caudales`.
+3. `frecuencias`: cuántos hay de cada clase.
+4. `crecidas`: los caudales clasificados como crecida.
+5. `resumen(v)`: una función que devuelve una lista con la media, el máximo y el número de elementos de `v`, en ese orden.
+[plantilla]
+caudales = c(12, 35, 150, 80, 19, 100, 20, 230)
+
+# 1) Función que clasifica un caudal
+
+
+# 2) Clase de cada caudal
+
+
+# 3) Cuántos hay de cada clase
+
+
+# 4) Caudales en crecida
+
+
+# 5) Función resumen
+
+[solucion]
+caudales = c(12, 35, 150, 80, 19, 100, 20, 230)
+clasifica = function(q) {
+  if (q < 20) {
+    return("bajo")
+  } else if (q < 100) {
+    return("normal")
+  } else {
+    return("crecida")
+  }
+}
+clases = NULL
+for (i in 1:length(caudales)) {
+  clases[i] = clasifica(caudales[i])
+}
+frecuencias = table(clases)
+crecidas = caudales[clases == "crecida"]
+resumen = function(v) {
+  return(list(mean(v), max(v), length(v)))
+}
+[pistas]
+- En `else if (q < 100)` no hace falta comprobar que sea mayor que 20: si no lo fuera, ya habría entrado en el primer caso.
+- Con `clases` hecho, las crecidas son `caudales[clases == "crecida"]`.
+[comprueba]
+funcion("clasifica", list(10), list(20), list(99.9), list(100))
+valor("clases")
+valor("frecuencias")
+valor("crecidas")
+funcion("resumen", list(c(1, 2, 3)), list(c(5, 10)))
+usa("for", "if")
+[variantes]
+caudales = c(5, 500, 20, 99)

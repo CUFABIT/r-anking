@@ -1,0 +1,409 @@
+@nivel 8
+nombre: Mar
+tema: Simulacros de examen
+texto: Scripts largos que mezclan todo, como en el examen. Pon un cronómetro y no mires las pistas.
+
+@ejercicio 8-1 simulacro
+titulo: Simulacro 1: vectores y errores
+origen: Al estilo de la práctica 3
+[aprende]
+Nada nuevo. Intenta hacerlo en 30 minutos y sin mirar los ejercicios anteriores.
+[haz]
+`q` tiene diez caudales medidos en m³/s.
+
+1. `s` y `p`: la suma y el producto de los valores.
+2. `r`: el resultado de ln(|p|^{2}) + s/2.
+3. `media`: la media, con `s` y `length`.
+4. `raiz`: la raíz cuadrada de −`media`^{2}, corregida para que dé un número.
+5. Las cuatro líneas del final de la plantilla tienen errores. Corrígelas: `u` vale 20, `v` es la cuarta parte de `u`, `t` es la raíz de u·(v+3) y `k` es el doble de `t`.
+6. `impares`: la suma de los impares entre 1 y 99.
+7. `cuenta`: la secuencia que baja de 100 a 0 de 5 en 5.
+8. `altos` y `n_altos`: los caudales por encima de la media y cuántos son.
+9. `sin_extremos`: `q` sin el valor máximo ni el mínimo.
+[plantilla]
+q = c(12.4, 15.1, 9.8, 22.6, 30.2, 18.7, 14.3, 11.9, 27.5, 16.0)
+
+# 1) Suma y producto
+
+
+# 2) ln(|p|^2) + s/2
+
+
+# 3) Media, con s y length
+
+
+# 4) Raíz de -media^2, corregida
+
+
+# 6) Impares de 1 a 99
+
+
+# 7) De 100 a 0, de 5 en 5
+
+
+# 8) Caudales por encima de la media
+
+
+# 9) Sin el máximo ni el mínimo
+
+
+# 5) Corrige estas líneas
+20 = u
+v* = u/4
+t = sqrt(u*(v+3)
+k = 2(t)
+[solucion]
+q = c(12.4, 15.1, 9.8, 22.6, 30.2, 18.7, 14.3, 11.9, 27.5, 16.0)
+s = sum(q)
+p = prod(q)
+r = log(abs(p)^2) + s/2
+media = s / length(q)
+raiz = sqrt(abs(-media^2))
+impares = sum(seq(1, 99, 2))
+cuenta = seq(100, 0, -5)
+altos = q[q > media]
+n_altos = length(altos)
+sin_extremos = q[-c(which.max(q), which.min(q))]
+u = 20
+v = u/4
+t = sqrt(u*(v+3))
+k = 2*t
+[pistas]
+- Si el script ni arranca, empieza por las cuatro líneas del final: mientras haya un error de sintaxis, R no ejecuta nada.
+- Para quitar dos posiciones a la vez: `q[-c(which.max(q), which.min(q))]`.
+[comprueba]
+valor("s")
+valor("p")
+valor("r")
+valor("media")
+valor("raiz")
+valor("u")
+valor("v")
+valor("t")
+valor("k")
+valor("impares")
+valor("cuenta")
+valor("altos")
+valor("n_altos")
+valor("sin_extremos")
+[variantes]
+q = c(3.1, 2.4, 8.8, 1.2, 7.7, 5.0)
+
+@ejercicio 8-2 simulacro
+titulo: Simulacro 2: volcanes
+origen: Al estilo de la práctica 4
+[aprende]
+Los mismos datos que la práctica 4 con otras preguntas. Tiempo de referencia: 40 minutos.
+[haz]
+1. `y`: la columna de años.
+2. `siglo20`: vector lógico con `TRUE` si el año está entre 1901 y 2000, ambos incluidos.
+3. `n_siglo20`: cuántas erupciones hubo en el siglo XX.
+4. `nombres`: los volcanes de las erupciones de 1950 en adelante, incluido 1950.
+5. `ordenada`: la tabla de frecuencias de `nombres`, ordenada por número de erupciones.
+6. `n_volcanes`: cuántos volcanes diferentes hay en `nombres`.
+7. `volcanes_japon`: cuántos volcanes diferentes han entrado en erupción en Japan.
+8. `erupciones_merapi`: cuántas veces ha entrado en erupción el Merapi.
+9. `vei_medio`: la media de la columna `VEI`, que tiene datos que faltan.
+10. `mas_muertes`: el nombre del volcán de la erupción con más muertes (columna `Deaths`).
+11. `pais_top`: el país con más erupciones.
+[plantilla]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+
+# 1) Años
+
+
+# 2 y 3) Siglo XX
+
+
+# 4 a 6) Volcanes desde 1950
+
+
+# 7) Volcanes diferentes en Japón
+
+
+# 8) Erupciones del Merapi
+
+
+# 9) VEI medio
+
+
+# 10) Volcán de la erupción con más muertes
+
+
+# 11) País con más erupciones
+
+[solucion]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+y = volcano.events$Year
+siglo20 = y >= 1901 & y <= 2000
+n_siglo20 = sum(siglo20)
+nombres = volcano.events$Name[y >= 1950]
+f = factor(nombres)
+ordenada = sort(table(f))
+n_volcanes = length(levels(f))
+indices_japon = grep("Japan", volcano.events$Country)
+volcanes_japon = length(levels(factor(volcano.events$Name[indices_japon])))
+erupciones_merapi = length(grep("Merapi", volcano.events$Name))
+vei_medio = mean(volcano.events$VEI, na.rm=TRUE)
+mas_muertes = volcano.events$Name[which.max(volcano.events$Deaths)]
+pais_top = names(which.max(table(volcano.events$Country)))
+[pistas]
+- El `VEI` tiene huecos: sin `na.rm=TRUE` la media sale `NA`.
+- `which.max(volcano.events$Deaths)` te da la fila. Con ella buscas el nombre en la columna `Name`.
+[comprueba]
+valor("y")
+valor("siglo20")
+valor("n_siglo20")
+valor("nombres")
+cumple(igual(sort(as.vector(ordenada)), sort(as.vector(table(nombres)))) && (!is.unsorted(as.vector(ordenada)) || !is.unsorted(-as.vector(ordenada))), "`ordenada` está ordenada por número de erupciones", "`ordenada` no es la tabla de frecuencias de `nombres` ordenada: usa sort(table(...)).")
+valor("n_volcanes")
+valor("volcanes_japon")
+valor("erupciones_merapi")
+valor("vei_medio")
+valor("mas_muertes")
+valor("pais_top")
+[datos]
+volcanes
+
+@ejercicio 8-3 simulacro
+titulo: Simulacro 3: la empresa
+origen: Al estilo de la práctica 5
+[aprende]
+Los mismos datos que la práctica 5 con otras preguntas. Tiempo de referencia: 40 minutos.
+[haz]
+1. `sueldo_it_chicago`: el sueldo medio del departamento IT en la ciudad de Chicago.
+2. `edad_vp_china`: la edad media de los que tienen el puesto Vice President en China.
+3. `n_shanghai`: cuántos empleados hay en Shanghai.
+4. `sueldo_depto`: el sueldo medio en función del departamento.
+5. Una gráfica de barras de `sueldo_depto` con título y nombre en los ejes.
+6. `edad_min_ciudad`: la edad mínima en función de la ciudad.
+7. `sueldos_brasil`: los sueldos de los empleados de Brazil.
+8. Un histograma de `sueldos_brasil` con título y nombre en los ejes.
+9. `por_pais`: cuántos empleados hay en cada país.
+10. Una gráfica circular de `por_pais` con título.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1) Sueldo medio de IT en Chicago
+
+
+# 2) Edad media de los Vice President en China
+
+
+# 3) Empleados en Shanghai
+
+
+# 4 y 5) Sueldo medio por departamento y barras
+
+
+# 6) Edad mínima por ciudad
+
+
+# 7 y 8) Sueldos de Brasil e histograma
+
+
+# 9 y 10) Empleados por país y gráfica circular
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+sueldo_it_chicago = mean(hoja_empresa$`Annual Salary`[hoja_empresa$Department == "IT" & hoja_empresa$City == "Chicago"])
+edad_vp_china = mean(hoja_empresa$Age[hoja_empresa$`Job Title` == "Vice President" & hoja_empresa$Country == "China"])
+n_shanghai = sum(hoja_empresa$City == "Shanghai")
+sueldo_depto = tapply(hoja_empresa$`Annual Salary`, hoja_empresa$Department, mean)
+barplot(sueldo_depto, main="Sueldo medio por departamento", xlab="Departamento", ylab="Sueldo", las=2, cex.names=0.6)
+edad_min_ciudad = tapply(hoja_empresa$Age, hoja_empresa$City, min)
+sueldos_brasil = hoja_empresa$`Annual Salary`[hoja_empresa$Country == "Brazil"]
+hist(sueldos_brasil, main="Sueldos en Brasil", xlab="Sueldo", ylab="Empleados")
+por_pais = table(hoja_empresa$Country)
+pie(por_pais, main="Empleados por país")
+[pistas]
+- «En función de» es `tapply`. «Cuántos hay en cada» es `table`.
+- Para la edad mínima, `tapply(..., ..., min)`: la función va sin paréntesis.
+[comprueba]
+valor("sueldo_it_chicago")
+valor("edad_vp_china")
+valor("n_shanghai")
+valor("sueldo_depto")
+grafico("barplot", titulo=TRUE, ejes=TRUE, texto="Las barras del sueldo por departamento están bien")
+valor("edad_min_ciudad")
+valor("sueldos_brasil")
+grafico("hist", titulo=TRUE, ejes=TRUE, texto="El histograma de Brasil está bien")
+valor("por_pais")
+grafico("pie", titulo=TRUE, texto="La gráfica circular por país está bien")
+[datos]
+empresa
+
+@ejercicio 8-4 simulacro
+titulo: Simulacro 4: programar
+origen: Al estilo del tema 9
+[aprende]
+Funciones, decisiones y bucles, sin datos que cargar. Tiempo de referencia: 40 minutos.
+[haz]
+1. `a_fahrenheit(celsius)`: pasa de grados Celsius a Fahrenheit. Se multiplica por 9/5 y se suman 32.
+2. `entre(v, minimo, maximo)`: devuelve los elementos de `v` entre los dos valores, ambos incluidos. Si no se indican, `minimo` vale 0 y `maximo` vale 10.
+3. `suma_cuadrados`: con un `for`, la suma 1^{2} + 2^{2} + … + 20^{2}.
+4. `semanas`: un embalse tiene `volumen` = 400 hm³ y cada semana pierde un 8 %. Con un `while`, cuenta cuántas semanas pasan hasta que baja de 100.
+5. `etiqueta(t)`: devuelve frio si `t` es menor que 10, templado si es menor que 25 y calor si es 25 o más.
+6. `etiquetas`: con un `for`, la etiqueta de cada temperatura de `temperaturas`.
+7. `frecuencias`: cuántas hay de cada una, y una gráfica de barras con título.
+[plantilla]
+# 1) Celsius a Fahrenheit
+
+
+# 2) Elementos entre dos valores
+
+
+# 3) Suma de cuadrados de 1 a 20
+
+
+# 4) Semanas hasta que el embalse baja de 100
+volumen = 400
+
+
+# 5) Etiqueta de una temperatura
+
+
+# 6) Etiqueta de cada temperatura
+temperaturas = c(4, 12, 25, 31, 9.9, 18, 24, 27, 10)
+
+
+# 7) Frecuencias y barras
+
+[solucion]
+a_fahrenheit = function(celsius) {
+  return(celsius * 9/5 + 32)
+}
+entre = function(v, minimo=0, maximo=10) {
+  return(v[v >= minimo & v <= maximo])
+}
+suma_cuadrados = 0
+for (i in 1:20) {
+  suma_cuadrados = suma_cuadrados + i^2
+}
+volumen = 400
+semanas = 0
+while (volumen >= 100) {
+  volumen = volumen * 0.92
+  semanas = semanas + 1
+}
+etiqueta = function(t) {
+  if (t < 10) {
+    return("frio")
+  } else if (t < 25) {
+    return("templado")
+  } else {
+    return("calor")
+  }
+}
+temperaturas = c(4, 12, 25, 31, 9.9, 18, 24, 27, 10)
+etiquetas = NULL
+for (i in 1:length(temperaturas)) {
+  etiquetas[i] = etiqueta(temperaturas[i])
+}
+frecuencias = table(etiquetas)
+barplot(frecuencias, main="Temperaturas")
+[pistas]
+- Perder un 8 % es quedarse con el 92 %: `volumen = volumen * 0.92`.
+- Los valores por defecto se ponen al definir: `function(v, minimo=0, maximo=10)`.
+[comprueba]
+funcion("a_fahrenheit", list(0), list(100), list(c(-40, 37)))
+funcion("entre", list(c(-1, 0, 5, 10, 11)), list(c(1, 2, 3, 4), minimo=2, maximo=3))
+valor("suma_cuadrados")
+valor("semanas")
+funcion("etiqueta", list(9.9), list(10), list(24), list(25))
+valor("etiquetas")
+valor("frecuencias")
+grafico("barplot", titulo=TRUE)
+usa("for", "while", "if")
+[variantes]
+volumen = 900; temperaturas = c(1, 2, 30, 24.9)
+
+@ejercicio 8-5 simulacro
+titulo: Simulacro final
+origen: Todo el temario
+[aprende]
+El último antes del examen: carga de datos, filtros, grupos, funciones, bucles, factores y gráficos en un solo script. Tiempo de referencia: 60 minutos.
+[haz]
+Con los datos de la empresa:
+
+1. `resumen_ciudad(datos, ciudad)`: una función que devuelve una lista con el número de empleados de esa ciudad, su sueldo medio y su edad media, en ese orden.
+2. `medias`: con un `for`, el sueldo medio de cada ciudad de `ciudades`.
+3. `mejor`: el nombre de la ciudad de `ciudades` con la media más alta.
+4. `grupo_edad(edad)`: devuelve joven si la edad es menor que 35, medio si es menor que 50 y mayor si es 50 o más.
+5. `grupos`: con un `for`, el grupo de edad de cada empleado.
+6. `f_grupos`: el factor ordinal de `grupos`, de joven a mayor.
+7. `por_grupo`: cuántos empleados hay en cada grupo.
+8. `sueldo_grupo`: el sueldo medio en función del grupo de edad.
+9. Una ventana con 1 fila y 2 columnas: a la izquierda, barras de `por_grupo`, y a la derecha, barras de `sueldo_grupo`. Las dos con título.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+ciudades = c("Seattle", "Beijing", "Manaus", "Miami")
+
+# 1) Resumen de una ciudad
+
+
+# 2 y 3) Sueldo medio de cada ciudad y la mejor
+
+
+# 4 y 5) Grupo de edad de cada empleado
+
+
+# 6 y 7) Factor ordinal y frecuencias
+
+
+# 8) Sueldo medio por grupo de edad
+
+
+# 9) Dos gráficas en una ventana
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+ciudades = c("Seattle", "Beijing", "Manaus", "Miami")
+resumen_ciudad = function(datos, ciudad) {
+  sueldos = datos$`Annual Salary`[datos$City == ciudad]
+  edades = datos$Age[datos$City == ciudad]
+  return(list(length(sueldos), mean(sueldos), mean(edades)))
+}
+medias = NULL
+for (i in 1:length(ciudades)) {
+  medias[i] = mean(hoja_empresa$`Annual Salary`[hoja_empresa$City == ciudades[i]])
+}
+mejor = ciudades[which.max(medias)]
+grupo_edad = function(edad) {
+  if (edad < 35) {
+    return("joven")
+  } else if (edad < 50) {
+    return("medio")
+  } else {
+    return("mayor")
+  }
+}
+grupos = NULL
+for (i in 1:nrow(hoja_empresa)) {
+  grupos[i] = grupo_edad(hoja_empresa$Age[i])
+}
+f_grupos = factor(grupos, levels=c("joven", "medio", "mayor"), ordered=TRUE)
+por_grupo = table(f_grupos)
+sueldo_grupo = tapply(hoja_empresa$`Annual Salary`, f_grupos, mean)
+par(mfrow=c(1, 2))
+barplot(por_grupo, main="Empleados por edad")
+barplot(sueldo_grupo, main="Sueldo por edad")
+[pistas]
+- En el bucle de los grupos, `i` va de 1 a `nrow(hoja_empresa)` y la edad de cada uno es `hoja_empresa$Age[i]`.
+- Si no indicas `levels` en el factor, «mayor» quedaría antes que «medio», por orden alfabético.
+[comprueba]
+funcion("resumen_ciudad", list(ctx$s$hoja_empresa, "Miami"), list(ctx$s$hoja_empresa, "Chengdu"))
+valor("medias")
+valor("mejor")
+funcion("grupo_edad", list(25), list(35), list(49), list(50))
+valor("grupos")
+valor("f_grupos")
+valor("por_grupo")
+valor("sueldo_grupo")
+paneles(1, 2)
+grafico("barplot", n=1, titulo=TRUE, texto="Las barras de empleados por grupo están bien")
+grafico("barplot", n=2, titulo=TRUE, texto="Las barras del sueldo por grupo están bien")
+[datos]
+empresa
+[variantes]
+ciudades = c("Chongqing", "Austin", "Rio de Janerio")

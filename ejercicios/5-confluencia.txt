@@ -1,0 +1,467 @@
+@nivel 5
+nombre: Confluencia
+tema: Estadística, factores y grupos
+texto: Resumir datos, clasificarlos en categorías y calcular por grupos con tapply.
+
+@ejercicio 5-1 corto
+titulo: Máximos, mínimos y posiciones
+origen: Manual 5.2
+[aprende]
+- `max(v)` y `min(v)` dan el valor.
+- `which.max(v)` y `which.min(v)` dan la posición donde está.
+- `cumsum(v)` da la suma acumulada.
+
+No confundas el valor con la posición: es el fallo más común.
+[haz]
+1. `mayor` y `menor`: el valor máximo y el mínimo de `v`.
+2. `donde_mayor` y `donde_menor`: en qué posición está cada uno.
+3. `acumulado`: la suma acumulada.
+[plantilla]
+v = c(1, -2, 10, 3, 33, -12)
+
+mayor = ...
+menor = ...
+donde_mayor = ...
+donde_menor = ...
+acumulado = ...
+[solucion]
+v = c(1, -2, 10, 3, 33, -12)
+mayor = max(v)
+menor = min(v)
+donde_mayor = which.max(v)
+donde_menor = which.min(v)
+acumulado = cumsum(v)
+[pistas]
+- El máximo es 33 y está en la posición 5: son dos preguntas distintas y dos funciones distintas.
+- `mayor = max(v)` y `donde_mayor = which.max(v)`.
+[comprueba]
+valor("mayor")
+valor("menor")
+valor("donde_mayor")
+valor("donde_menor")
+valor("acumulado")
+[variantes]
+v = c(4, 8, -1, 0, 2)
+
+@ejercicio 5-2 corto
+titulo: Medias y dispersión
+origen: Manual 5.2
+[aprende]
+- `mean(x)`: media. `median(x)`: mediana.
+- `weighted.mean(x, w)`: media ponderada, con los pesos en `w`.
+- `sd(x)`: desviación estándar. `var(x)`: varianza.
+
+`summary(x)` te enseña mínimo, cuartiles, mediana, media y máximo de una vez.
+[haz]
+1. `media` y `mediana` de las notas.
+2. `ponderada`: la media ponderada con los pesos.
+3. `desviacion` y `varianza` de las notas.
+[plantilla]
+notas = c(5, 6, 2, 9)
+pesos = c(10, 40, 20, 30)
+
+media = ...
+mediana = ...
+ponderada = ...
+desviacion = ...
+varianza = ...
+[solucion]
+notas = c(5, 6, 2, 9)
+pesos = c(10, 40, 20, 30)
+media = mean(notas)
+mediana = median(notas)
+ponderada = weighted.mean(notas, pesos)
+desviacion = sd(notas)
+varianza = var(notas)
+[pistas]
+- En la ponderada van primero los datos y luego los pesos.
+- `weighted.mean(notas, pesos)` da 6.
+[comprueba]
+valor("media")
+valor("mediana")
+valor("ponderada")
+valor("desviacion")
+valor("varianza")
+[variantes]
+notas = c(7, 3, 8, 8); pesos = c(10, 20, 30, 40)
+
+@ejercicio 5-3 corto
+titulo: Factor y tabla de frecuencias
+origen: Manual 5.2 y 7.2
+[aprende]
+Un factor clasifica datos en categorías. Con `f = factor(datos)`:
+
+- `levels(f)` da las categorías, sin repetir.
+- `table(f)` cuenta cuántos hay de cada una.
+
+`which.max(table(f))` señala la más repetida. Con `names()` te quedas solo con su nombre.
+[haz]
+1. `f`: el factor de `animales`.
+2. `clases`: sus categorías.
+3. `n_clases`: cuántas categorías distintas hay.
+4. `frecuencias`: la tabla de frecuencias.
+5. `mas_comun`: el nombre del animal que más se repite.
+[plantilla]
+animales = c("perro", "gato", "gato", "loro", "perro", "gato")
+
+f = ...
+clases = ...
+n_clases = ...
+frecuencias = ...
+mas_comun = ...
+[solucion]
+animales = c("perro", "gato", "gato", "loro", "perro", "gato")
+f = factor(animales)
+clases = levels(f)
+n_clases = length(levels(f))
+frecuencias = table(f)
+mas_comun = names(which.max(frecuencias))
+[pistas]
+- Para contar categorías, `length()` de los niveles, no del factor: el factor tiene un valor por dato.
+- `mas_comun = names(which.max(frecuencias))`.
+[comprueba]
+valor("f")
+valor("clases")
+valor("n_clases")
+valor("frecuencias")
+valor("mas_comun")
+[variantes]
+animales = c("pez", "pez", "loro", "gato", "pez")
+
+@ejercicio 5-4 medio
+titulo: Factor ordinal: el estado del agua
+origen: Manual 7.3
+[aprende]
+Si entre las categorías hay un orden, el factor es ordinal. Hay que decir los niveles de menor a mayor y añadir `ordered=TRUE`:
+
+    factor(x, levels=c("bajo", "medio", "alto"), ordered=TRUE)
+
+Si no pones `levels`, R los ordena por orden alfabético, que casi nunca es el de verdad.
+
+Con un factor ordinal puedes comparar: `f >= "medio"`.
+[haz]
+El estado de un río se clasifica, de peor a mejor, en Malo, Deficiente, Moderado, Bueno y Muy bueno.
+
+1. `niveles`: el vector con las cinco categorías, de peor a mejor.
+2. `f_estado`: el factor ordinal de `estado` con esos niveles.
+3. `frecuencias`: cuántos puntos hay en cada estado.
+4. `es_ordinal`: comprueba con `is.ordered()` que lo has hecho bien.
+5. `aceptables`: cuántos puntos están en Bueno o mejor.
+[plantilla]
+estado = c("Bueno", "Moderado", "Malo", "Bueno", "Deficiente", "Bueno", "Muy bueno", "Moderado")
+
+niveles = ...
+f_estado = ...
+frecuencias = ...
+es_ordinal = ...
+aceptables = ...
+[solucion]
+estado = c("Bueno", "Moderado", "Malo", "Bueno", "Deficiente", "Bueno", "Muy bueno", "Moderado")
+niveles = c("Malo", "Deficiente", "Moderado", "Bueno", "Muy bueno")
+f_estado = factor(estado, levels=niveles, ordered=TRUE)
+frecuencias = table(f_estado)
+es_ordinal = is.ordered(f_estado)
+aceptables = sum(f_estado >= "Bueno")
+[pistas]
+- Las categorías tienen que estar escritas igual que en los datos, con la mayúscula y el espacio de «Muy bueno».
+- `sum(f_estado >= "Bueno")` cuenta los que están en Bueno o Muy bueno.
+[comprueba]
+valor("niveles")
+valor("f_estado")
+valor("frecuencias")
+valor("es_ordinal")
+valor("aceptables")
+[variantes]
+estado = c("Malo", "Malo", "Bueno", "Muy bueno", "Deficiente")
+
+@ejercicio 5-5 medio
+titulo: Calcular por grupos con tapply
+origen: Manual 5.3
+[aprende]
+`tapply(datos, grupos, función)` aplica la función a cada grupo por separado:
+
+    tapply(sueldo, ciudad, mean)
+
+Se lee «la media del sueldo por ciudad». El primer argumento son los números, el segundo la categoría y el tercero la función, sin paréntesis.
+[haz]
+Tienes el tipo y la masa (en toneladas) de siete ballenas.
+
+1. `factor_ballenas`: el factor de `ballenas`.
+2. `masa_media`: la masa media de cada tipo, con `tapply`.
+3. `masa_max`: la masa máxima de cada tipo, también con `tapply`.
+4. `cuantas`: cuántas ballenas hay de cada tipo.
+[plantilla]
+ballenas = c("gris", "azul", "gris", "gris", "azul", "azul", "azul")
+masa = c(30, 90, 32, 29, 91, 87, 80)
+
+factor_ballenas = ...
+masa_media = ...
+masa_max = ...
+cuantas = ...
+[solucion]
+ballenas = c("gris", "azul", "gris", "gris", "azul", "azul", "azul")
+masa = c(30, 90, 32, 29, 91, 87, 80)
+factor_ballenas = factor(ballenas)
+masa_media = tapply(masa, factor_ballenas, mean)
+masa_max = tapply(masa, factor_ballenas, max)
+cuantas = table(factor_ballenas)
+[pistas]
+- La función va sin paréntesis: `tapply(masa, factor_ballenas, mean)`.
+- Para contar no hace falta `tapply`: ya sabes hacerlo con `table()`.
+[comprueba]
+valor("factor_ballenas")
+valor("masa_media")
+valor("masa_max")
+valor("cuantas")
+usa("tapply")
+[variantes]
+ballenas = c("azul", "gris", "azul", "gris", "gris", "azul", "gris"); masa = c(10, 20, 30, 40, 50, 60, 70)
+
+@ejercicio 5-6 corto
+titulo: Buscar texto con grep
+origen: Manual 5.4
+[aprende]
+`grep("texto", vector)` da las posiciones donde aparece ese texto, aunque sea dentro de otra palabra o frase.
+
+- Las posiciones: `grep("gato", animales)`.
+- Los elementos: `animales[grep("gato", animales)]`.
+- Cuántas veces: `length(grep("gato", animales))`.
+[haz]
+1. `indices`: las posiciones de `animales` donde aparece gato, con `grep`.
+2. `encontrados`: los elementos que hay en esas posiciones.
+3. `veces`: cuántas veces aparece.
+[plantilla]
+animales = c("gato", "gato bonito", "perro", "pez", "un gato gris")
+
+indices = ...
+encontrados = ...
+veces = ...
+[solucion]
+animales = c("gato", "gato bonito", "perro", "pez", "un gato gris")
+indices = grep("gato", animales)
+encontrados = animales[indices]
+veces = length(indices)
+[pistas]
+- Primero va lo que buscas, entre comillas, y después dónde buscas.
+- Con `indices` ya guardado, `animales[indices]` y `length(indices)`.
+[comprueba]
+valor("indices")
+valor("encontrados")
+valor("veces")
+usa("grep")
+[variantes]
+animales = c("perro", "gata", "gato", "pez")
+
+@ejercicio 5-7 largo
+titulo: Los volcanes más activos
+origen: Práctica 4, parte 3 a) a e)
+[aprende]
+La cadena completa del análisis de la práctica 4:
+
+- filtrar los índices con `which`,
+- sacar los nombres con esos índices,
+- convertirlos en factor y contar con `table`,
+- ordenar con `sort`.
+
+`sort(tabla)` va de menos a más. Con `decreasing=TRUE`, al revés.
+[haz]
+Con las erupciones entre 1940 y 2000, ambos incluidos:
+
+1. `indices`: sus índices.
+2. `nombres`: los nombres (`Name`) de los volcanes.
+3. `f`: el factor de esos nombres.
+4. `frecuencias`: cuántas erupciones tiene cada volcán.
+5. `ordenada`: la tabla anterior ordenada por número de erupciones.
+6. `n_volcanes`: cuántos volcanes diferentes hay, con `levels`.
+7. `mas_activo`: el nombre del volcán con más erupciones.
+[plantilla]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+
+# 1) Índices entre 1940 y 2000
+
+
+# 2) Nombres de los volcanes
+
+
+# 3) Factor
+
+
+# 4) Tabla de frecuencias
+
+
+# 5) Tabla ordenada
+
+
+# 6) Número de volcanes diferentes
+
+
+# 7) El volcán con más erupciones
+
+[solucion]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+indices = which(volcano.events$Year >= 1940 & volcano.events$Year <= 2000)
+nombres = volcano.events$Name[indices]
+f = factor(nombres)
+frecuencias = table(f)
+ordenada = sort(frecuencias)
+n_volcanes = length(levels(f))
+mas_activo = names(which.max(frecuencias))
+[pistas]
+- Son siete líneas y cada una usa la anterior. Si una sale rara, mira la de antes.
+- `n_volcanes = length(levels(f))`. Y para el nombre: `names(which.max(frecuencias))`.
+[comprueba]
+cumple(igual(if (is.logical(indices)) which(indices) else indices, which(volcano.events$Year >= 1940 & volcano.events$Year <= 2000)), "`indices` marca las erupciones de 1940 a 2000", "`indices` no señala las erupciones de 1940 a 2000. Los dos años cuentan: usa >= y <=.")
+valor("nombres")
+valor("f")
+valor("frecuencias")
+cumple(igual(sort(as.vector(ordenada)), sort(as.vector(table(f)))) && (!is.unsorted(as.vector(ordenada)) || !is.unsorted(-as.vector(ordenada))), "`ordenada` está ordenada por número de erupciones", "`ordenada` no es la tabla de frecuencias ordenada: usa sort(frecuencias).")
+valor("n_volcanes")
+cumple(mas_activo %in% names(table(f))[table(f) == max(table(f))], "`mas_activo` es el volcán con más erupciones", "`mas_activo` no es el volcán que más se repite. Se pide el nombre, no el número.")
+[datos]
+volcanes
+
+@ejercicio 5-8 medio
+titulo: Italia y el Etna
+origen: Práctica 4, parte 3 f) a h)
+[aprende]
+`grep` también busca en la columna de una tabla: `grep("Italy", volcano.events$Country)`.
+
+Cuidado con la diferencia: cada fila es una erupción. Contar filas da erupciones. Para contar volcanes distintos hay que quitar los repetidos, con `length(levels(factor(...)))`.
+[haz]
+1. `indices_italia`: los índices donde el país es Italy, con `grep`.
+2. `nombres_italia`: los nombres de los volcanes en esas filas.
+3. `volcanes_italia`: cuántos volcanes diferentes han entrado en erupción en Italia.
+4. `erupciones_etna`: cuántas veces ha entrado en erupción el Etna.
+[plantilla]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+
+# 1) Índices de Italia
+
+
+# 2) Nombres en esas filas
+
+
+# 3) Cuántos volcanes diferentes
+
+
+# 4) Erupciones del Etna
+
+[solucion]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+indices_italia = grep("Italy", volcano.events$Country)
+nombres_italia = volcano.events$Name[indices_italia]
+volcanes_italia = length(levels(factor(nombres_italia)))
+erupciones_etna = length(grep("Etna", volcano.events$Name))
+[pistas]
+- El país está en la columna `Country` y el volcán en `Name`.
+- Para el Etna no necesitas Italia: busca directamente Etna en la columna `Name` y cuenta.
+[comprueba]
+valor("indices_italia")
+valor("nombres_italia")
+valor("volcanes_italia")
+valor("erupciones_etna")
+usa("grep")
+[datos]
+volcanes
+
+@ejercicio 5-9 largo
+titulo: La empresa por grupos
+origen: Práctica 5, ejercicios 3, 5, 9 y 10
+[aprende]
+Cuando el enunciado dice «en función de» o «por cada», piensa en `tapply`:
+
+- «Media de sueldo en función de la ciudad»: `tapply(sueldo, ciudad, mean)`.
+- «Cantidad de empleados en cada departamento»: `table(departamento)`.
+[haz]
+Usa `tapply` en las tres primeras:
+
+1. `sueldo_ciudad`: la media de sueldo en función de la ciudad.
+2. `edad_depto`: la media de edad en función del departamento.
+3. `sueldo_max_depto`: el sueldo máximo en función del departamento.
+4. `empleados_depto`: la cantidad de empleados en cada departamento.
+5. `ciudad_mejor`: el nombre de la ciudad con la media de sueldo más alta.
+6. `depto_grande`: el nombre del departamento con más empleados.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1) Sueldo medio por ciudad
+
+
+# 2) Edad media por departamento
+
+
+# 3) Sueldo máximo por departamento
+
+
+# 4) Empleados por departamento
+
+
+# 5) Ciudad con el sueldo medio más alto
+
+
+# 6) Departamento con más empleados
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+sueldo_ciudad = tapply(hoja_empresa$`Annual Salary`, hoja_empresa$City, mean)
+edad_depto = tapply(hoja_empresa$Age, hoja_empresa$Department, mean)
+sueldo_max_depto = tapply(hoja_empresa$`Annual Salary`, hoja_empresa$Department, max)
+empleados_depto = table(hoja_empresa$Department)
+ciudad_mejor = names(which.max(sueldo_ciudad))
+depto_grande = names(which.max(empleados_depto))
+[pistas]
+- El sueldo está en ``hoja_empresa$`Annual Salary` ``. El primer argumento de `tapply` es siempre la columna de números.
+- `names(which.max(...))` sirve igual con el resultado de `tapply` que con el de `table`.
+[comprueba]
+valor("sueldo_ciudad")
+valor("edad_depto")
+valor("sueldo_max_depto")
+valor("empleados_depto")
+valor("ciudad_mejor")
+valor("depto_grande")
+usa("tapply")
+[datos]
+empresa
+
+@ejercicio 5-10 medio
+titulo: Tabla de doble entrada
+origen: Manual 7.4
+[aprende]
+Con dos factores de la misma longitud, `table(f1, f2)` cuenta cuántas veces coincide cada pareja de categorías. El primero va en las filas y el segundo en las columnas.
+
+Se consulta como una tabla normal, por nombre: `tabla["coche", "pila"]`.
+[haz]
+Se saca a la vez un objeto de cada una de dos urnas, siete veces.
+
+1. `f1` y `f2`: los factores de `urna1` y `urna2`.
+2. `tabla`: la tabla de doble entrada, con `f1` en las filas.
+3. `juntos`: cuántas veces han salido a la vez coche y pila.
+4. `total_coche`: cuántas veces ha salido coche en total, sumando su fila.
+[plantilla]
+urna1 = c("clavo", "coche", "coche", "clavo", "tenedor", "tenedor", "coche")
+urna2 = c("boli", "pila", "pila", "tomate", "boli", "tomate", "pila")
+
+f1 = ...
+f2 = ...
+tabla = ...
+juntos = ...
+total_coche = ...
+[solucion]
+urna1 = c("clavo", "coche", "coche", "clavo", "tenedor", "tenedor", "coche")
+urna2 = c("boli", "pila", "pila", "tomate", "boli", "tomate", "pila")
+f1 = factor(urna1)
+f2 = factor(urna2)
+tabla = table(f1, f2)
+juntos = tabla["coche", "pila"]
+total_coche = sum(tabla["coche", ])
+[pistas]
+- El orden importa: `table(f1, f2)` pone la primera urna en las filas.
+- La fila entera de coche es `tabla["coche", ]`, con el segundo hueco vacío.
+[comprueba]
+valor("f1")
+valor("f2")
+valor("tabla")
+valor("juntos")
+valor("total_coche")
+[variantes]
+urna1 = c("coche", "coche", "clavo", "tenedor", "coche", "clavo", "tenedor"); urna2 = c("pila", "boli", "pila", "pila", "tomate", "pila", "boli")

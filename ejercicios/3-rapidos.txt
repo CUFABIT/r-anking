@@ -1,0 +1,356 @@
+@nivel 3
+nombre: Rápidos
+tema: Comparar y filtrar
+texto: Preguntar cosas a los datos y quedarte solo con los que cumplen una condición.
+
+@ejercicio 3-1 corto
+titulo: Verdadero o falso
+origen: Manual 3.5
+[aprende]
+Una comparación devuelve `TRUE` o `FALSE`. Los operadores son `<`, `<=`, `>`, `>=`, `==` (igual) y `!=` (distinto).
+
+Para juntar comparaciones: `&` es «y», `|` es «o».
+
+Ojo: `==` compara y `=` asigna.
+[haz]
+Guarda la respuesta a cada pregunta:
+
+1. `r1`: ¿`a` es menor que `b`?
+2. `r2`: ¿`a` y `b` son distintos?
+3. `r3`: ¿`a` es mayor que 4 o `b` es menor que 1?
+4. `r4`: ¿`a` es mayor que 4 y `b` es menor que 1?
+5. `r5`: ¿`a` es igual a 5?
+[plantilla]
+a = 5
+b = 4
+
+r1 = ...
+r2 = ...
+r3 = ...
+r4 = ...
+r5 = ...
+[solucion]
+a = 5
+b = 4
+r1 = a < b
+r2 = a != b
+r3 = (a > 4) | (b < 1)
+r4 = (a > 4) & (b < 1)
+r5 = a == 5
+[pistas]
+- Guarda la comparación entera: `r1 = a < b`.
+- Para combinar, cada lado es una comparación completa: `(a > 4) | (b < 1)`. En la última hacen falta dos signos igual.
+[comprueba]
+valor("r1")
+valor("r2")
+valor("r3")
+valor("r4")
+valor("r5")
+[variantes]
+a = 3; b = 3
+a = 5; b = 0
+
+@ejercicio 3-2 corto
+titulo: Filtrar con una condición
+origen: Manual 3.6
+[aprende]
+Si pones una condición dentro de los corchetes, te quedas con los elementos que la cumplen:
+
+    x = c(2, 4, 5, 3, 1)
+    x[x > 2]      # 4 5 3
+
+Fuera de los corchetes, `x > 2` solo da `TRUE` y `FALSE`.
+[haz]
+1. `mayores`: las edades de 18 o más.
+2. `cuantos`: cuántas personas son mayores de edad.
+3. `menores`: las edades por debajo de 18.
+[plantilla]
+edades = c(15, 25, 30, 12, 18, 41)
+
+mayores = ...
+cuantos = ...
+menores = ...
+[solucion]
+edades = c(15, 25, 30, 12, 18, 41)
+mayores = edades[edades >= 18]
+cuantos = length(mayores)
+menores = edades[edades < 18]
+[pistas]
+- El nombre del vector aparece dos veces: `edades[edades >= 18]`.
+- Para contar, `length()` del vector ya filtrado.
+[comprueba]
+valor("mayores")
+valor("cuantos")
+valor("menores")
+[variantes]
+edades = c(18, 17, 50, 8)
+
+@ejercicio 3-3 corto
+titulo: Pares e impares
+origen: Manual 3.6
+[aprende]
+`%%` da el resto de una división: `7 %% 2` es 1. Un número es par si su resto al dividir entre 2 es 0.
+
+    x[x %% 2 == 0]
+[haz]
+1. `pares`: los números pares de `x`.
+2. `impares`: los impares.
+3. `pares_grandes`: los que son pares y además mayores que 4.
+[plantilla]
+x = c(2, 4, 5, 3, 1, 8, 10, 7)
+
+pares = ...
+impares = ...
+pares_grandes = ...
+[solucion]
+x = c(2, 4, 5, 3, 1, 8, 10, 7)
+pares = x[x %% 2 == 0]
+impares = x[x %% 2 == 1]
+pares_grandes = x[x %% 2 == 0 & x > 4]
+[pistas]
+- Para los impares, el resto es 1 en lugar de 0.
+- Junta las dos condiciones con `&` dentro de los mismos corchetes.
+[comprueba]
+valor("pares")
+valor("impares")
+valor("pares_grandes")
+[variantes]
+x = c(11, 12, 13, 14, 2)
+
+@ejercicio 3-4 medio
+titulo: Entre dos valores
+origen: Manual 3.6
+[aprende]
+Un intervalo son dos comparaciones unidas con `&`: `z > 0 & z < 4`. Escribir `0 < z < 4` da error.
+
+Los extremos son lo contrario: `z < 0 | z > 7`.
+
+Un truco: `sum()` de un vector lógico cuenta cuántos `TRUE` hay.
+[haz]
+1. `ind`: un vector lógico con `TRUE` donde `z` es mayor que 0 y menor que 4.
+2. `dentro`: los elementos de `z` que cumplen esa condición, usando `ind`.
+3. `cuantos`: cuántos hay dentro.
+4. `fuera`: los elementos menores que 0 o mayores que 7.
+[plantilla]
+z = c(2, 4, 1, -1, 0, -1, 8, 10)
+
+# 1) Vector lógico
+ind = ...
+
+# 2) Elementos que cumplen la condición
+dentro = ...
+
+# 3) Cuántos son
+cuantos = ...
+
+# 4) Menores que 0 o mayores que 7
+fuera = ...
+[solucion]
+z = c(2, 4, 1, -1, 0, -1, 8, 10)
+ind = z > 0 & z < 4
+dentro = z[ind]
+cuantos = length(dentro)
+fuera = z[z < 0 | z > 7]
+[pistas]
+- `ind` no lleva corchetes: es la comparación guardada tal cual.
+- `dentro = z[ind]`. Para contar valen `length(dentro)` y `sum(ind)`.
+[comprueba]
+valor("ind")
+valor("dentro")
+valor("cuantos")
+valor("fuera")
+[variantes]
+z = c(3, -5, 9, 1, 2, 20)
+
+@ejercicio 3-5 medio
+titulo: Erupciones por fecha
+origen: Práctica 4, parte 2
+[aprende]
+Es la parte 2 de la práctica 4, con pocos datos para verlo claro. Fíjate en lo que se pide cada vez:
+
+- «Un vector lógico» es la comparación: `y > 1920`.
+- «Los años» son los valores filtrados: `y[...]`.
+- «Cuántas» es un número: `length(...)`.
+[haz]
+`y` tiene los años de doce erupciones famosas.
+
+1. `posteriores`: vector lógico con `TRUE` si el año es posterior a 1920.
+2. `antiguas`: los años de las erupciones anteriores a 1900.
+3. `cuantas`: cuántas erupciones hay después de 1900.
+[plantilla]
+y = c(79, 1631, 1783, 1815, 1883, 1902, 1912, 1951, 1980, 1985, 1991, 2010)
+
+# 1) TRUE si es posterior a 1920
+posteriores = ...
+
+# 2) Años anteriores a 1900
+antiguas = ...
+
+# 3) Cuántas hay después de 1900
+cuantas = ...
+[solucion]
+y = c(79, 1631, 1783, 1815, 1883, 1902, 1912, 1951, 1980, 1985, 1991, 2010)
+posteriores = y > 1920
+antiguas = y[y < 1900]
+cuantas = length(y[y > 1900])
+[pistas]
+- Solo `antiguas` guarda años. `posteriores` guarda `TRUE` y `FALSE`.
+- Para la última, filtra y cuenta en la misma línea: `length(y[y > 1900])`.
+[comprueba]
+valor("posteriores")
+valor("antiguas")
+valor("cuantas")
+[variantes]
+y = c(1500, 1899, 1900, 1901, 1920, 1921, 2020)
+
+@ejercicio 3-6 medio
+titulo: Un vector filtra a otro
+origen: Preparación de la práctica 4
+[aprende]
+La condición puede estar en un vector y los corchetes en otro, si van en el mismo orden:
+
+    rios[km > 800]
+
+Eso da los nombres de los ríos de más de 800 km. `which(condición)` da las posiciones donde se cumple.
+[haz]
+1. `largos`: los nombres de los ríos de más de 800 km.
+2. `medianos`: los nombres de los que miden entre 300 y 700 km.
+3. `posiciones`: en qué posiciones están los de menos de 600 km, con `which`.
+4. `mas_corto`: el nombre del río más corto.
+[plantilla]
+rios = c("Tajo", "Ebro", "Duero", "Guadiana", "Guadalquivir", "Jucar", "Segura", "Turia")
+km = c(1007, 930, 897, 818, 657, 498, 325, 280)
+
+largos = ...
+medianos = ...
+posiciones = ...
+mas_corto = ...
+[solucion]
+rios = c("Tajo", "Ebro", "Duero", "Guadiana", "Guadalquivir", "Jucar", "Segura", "Turia")
+km = c(1007, 930, 897, 818, 657, 498, 325, 280)
+largos = rios[km > 800]
+medianos = rios[km >= 300 & km <= 700]
+posiciones = which(km < 600)
+mas_corto = rios[which.min(km)]
+[pistas]
+- Fuera de los corchetes va lo que quieres obtener (`rios`) y dentro la condición (`km`).
+- Para el más corto, `which.min(km)` te da su posición.
+[comprueba]
+valor("largos")
+valor("medianos")
+valor("posiciones")
+valor("mas_corto")
+[variantes]
+km = c(100, 400, 900, 650, 850, 299, 301, 1200)
+
+@ejercicio 3-7 medio
+titulo: Cuando faltan datos
+origen: Manual 2.4 y 5.2
+[aprende]
+`NA` es un dato que falta. Cualquier cuenta con un `NA` da `NA`, así que la media sale `NA` aunque falte uno solo.
+
+Con `na.rm=TRUE` la función ignora los que faltan. `is.na(x)` dice cuáles son, y con `!` delante, cuáles no.
+[haz]
+1. `media_mal`: la media de `lluvia` sin hacer nada especial, para ver qué pasa.
+2. `media`: la media ignorando los datos que faltan.
+3. `total`: la suma ignorando los que faltan.
+4. `faltan`: cuántos datos faltan.
+5. `validos`: el vector `lluvia` sin los `NA`.
+[plantilla]
+lluvia = c(12, 0, NA, 5, 33, NA, 8)
+
+media_mal = ...
+media = ...
+total = ...
+faltan = ...
+validos = ...
+[solucion]
+lluvia = c(12, 0, NA, 5, 33, NA, 8)
+media_mal = mean(lluvia)
+media = mean(lluvia, na.rm=TRUE)
+total = sum(lluvia, na.rm=TRUE)
+faltan = sum(is.na(lluvia))
+validos = lluvia[!is.na(lluvia)]
+[pistas]
+- `na.rm=TRUE` va dentro de la función, después de una coma.
+- `is.na(lluvia)` es un vector lógico: súmalo para contar y niégalo con `!` para filtrar.
+[comprueba]
+valor("media_mal")
+valor("media")
+valor("total")
+valor("faltan")
+valor("validos")
+[variantes]
+lluvia = c(NA, 4, 6, NA, NA, 2)
+
+@ejercicio 3-8 largo
+titulo: Aviso de crecida
+origen: Repaso del tramo
+[aprende]
+`any(condición)` responde si alguno la cumple y `all(condición)` si la cumplen todos.
+
+Guarda la condición en una variable cuando la vayas a usar varias veces. El script queda más corto y te equivocas menos.
+[haz]
+Tienes el caudal de un río durante 14 días, en m³/s. A partir de 100 hay aviso amarillo y a partir de 200, rojo.
+
+1. `en_aviso`: vector lógico con los días que llegan a 100 o más.
+2. `dias_aviso`: qué días son.
+3. `n_aviso`: cuántos días son.
+4. `hay_rojo`: `TRUE` si algún día llega a 200 o más.
+5. `dia_pico`: el día de mayor caudal.
+6. `media_aviso`: el caudal medio de los días en aviso.
+7. `porcentaje`: qué tanto por ciento de los días está en aviso.
+8. `tranquilos`: los días de la primera semana (del 1 al 7) con menos de 60.
+[plantilla]
+dia = 1:14
+caudal = c(45, 52, 61, 88, 120, 164, 210, 187, 142, 99, 76, 64, 58, 51)
+
+# 1) Vector lógico: caudal de 100 o más
+
+
+# 2) Días en aviso
+
+
+# 3) Cuántos días
+
+
+# 4) ¿Algún día llega a 200?
+
+
+# 5) Día del caudal máximo
+
+
+# 6) Caudal medio de los días en aviso
+
+
+# 7) Porcentaje de días en aviso
+
+
+# 8) Días de la primera semana con menos de 60
+
+[solucion]
+dia = 1:14
+caudal = c(45, 52, 61, 88, 120, 164, 210, 187, 142, 99, 76, 64, 58, 51)
+en_aviso = caudal >= 100
+dias_aviso = dia[en_aviso]
+n_aviso = length(dias_aviso)
+hay_rojo = any(caudal >= 200)
+dia_pico = dia[which.max(caudal)]
+media_aviso = mean(caudal[en_aviso])
+porcentaje = n_aviso / length(dia) * 100
+tranquilos = dia[caudal < 60 & dia <= 7]
+[pistas]
+- Con `en_aviso` guardado, los días son `dia[en_aviso]` y sus caudales `caudal[en_aviso]`.
+- En la última hay dos condiciones sobre vectores distintos: `caudal < 60 & dia <= 7`.
+[comprueba]
+valor("en_aviso")
+valor("dias_aviso")
+valor("n_aviso")
+valor("hay_rojo")
+valor("dia_pico")
+valor("media_aviso")
+valor("porcentaje")
+valor("tranquilos")
+[variantes]
+caudal = c(45, 30, 161, 88, 20, 64, 10, 87, 342, 99, 76, 164, 58, 101)
+caudal = c(45, 30, 61, 188, 20, 64, 10, 87, 42, 99, 76, 64, 58, 71)

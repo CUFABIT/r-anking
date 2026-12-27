@@ -1,0 +1,11 @@
+nombre,tipo,color,altura
+romero,perenne,verde,1.2
+arce,caduca,rojo,9.5
+lavanda,perenne,gris,0.6
+sauce,caduca,verde,11
+boj,perenne,verde,2.5
+fresno,caduca,amarillo,18
+pino,perenne,verde,22
+chopo,caduca,amarillo,25
+olivo,perenne,gris,7
+haya,caduca,rojo,30

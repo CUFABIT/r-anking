@@ -1,0 +1,400 @@
+@nivel 2
+nombre: Arroyo
+tema: Vectores
+texto: Crear listas de datos, generar secuencias, elegir elementos y operar con todo a la vez.
+
+@ejercicio 2-1 corto
+titulo: Crear vectores
+origen: Manual 3.1
+[aprende]
+Un vector es una lista de datos del mismo tipo. Se crea con `c()`:
+
+    notas = c(7, 5.5, 9)
+
+Si mezclas números y texto, todo pasa a ser texto. `length(x)` te dice cuántos elementos tiene.
+[haz]
+1. `rios`: los textos Tajo, Ebro y Duero, en ese orden.
+2. `km`: sus longitudes, 1007, 930 y 897.
+3. `al_mediterraneo`: FALSE, TRUE y FALSE.
+4. `cuantos`: el número de elementos de `rios`, con `length`.
+[plantilla]
+# 1) Nombres de los ríos
+rios = ...
+
+# 2) Longitudes en km
+km = ...
+
+# 3) ¿Desemboca en el Mediterráneo?
+al_mediterraneo = ...
+
+# 4) Cuántos ríos hay
+cuantos = ...
+[solucion]
+rios = c("Tajo", "Ebro", "Duero")
+km = c(1007, 930, 897)
+al_mediterraneo = c(FALSE, TRUE, FALSE)
+cuantos = length(rios)
+[pistas]
+- Los elementos van separados por comas dentro de `c()`. Solo el texto lleva comillas.
+- `TRUE` y `FALSE` se escriben en mayúsculas y sin comillas.
+[comprueba]
+valor("rios")
+valor("km")
+valor("al_mediterraneo")
+valor("cuantos")
+
+@ejercicio 2-2 corto
+titulo: Secuencias
+origen: Manual 3.2
+[aprende]
+- `1:20` va del 1 al 20 de uno en uno.
+- `seq(desde, hasta, paso)` elige el paso. Si es negativo, la secuencia baja.
+- `seq(5, by=5, length.out=20)` fija cuántos elementos quieres en vez del final.
+[haz]
+1. `s1`: del 1 al 20, de uno en uno.
+2. `s2`: 2, 4, 6, … hasta 20.
+3. `s3`: 20, 18, 16, … hasta 2.
+4. `s4`: empieza en 5, va de 5 en 5 y tiene 20 elementos.
+[plantilla]
+s1 = ...
+s2 = ...
+s3 = ...
+s4 = ...
+[solucion]
+s1 = 1:20
+s2 = seq(2, 20, 2)
+s3 = seq(20, 2, -2)
+s4 = seq(5, by=5, length.out=20)
+[pistas]
+- La segunda es `seq(2, 20, 2)`. Para la tercera, dale la vuelta y usa un paso negativo.
+- En la cuarta no sabes dónde acaba, pero sí cuántos hay: `length.out=20`.
+[comprueba]
+valor("s1")
+valor("s2")
+valor("s3")
+valor("s4")
+
+@ejercicio 2-3 corto
+titulo: Repetir
+origen: Manual 3.2
+[aprende]
+`rep()` repite valores:
+
+- `rep(1, 10)`: el 1 diez veces.
+- `rep(x, times=3)`: el vector entero, tres veces.
+- `rep(x, each=2)`: cada elemento dos veces seguidas.
+- `rep(x, c(1, 3, 2, 5))`: cada elemento, las veces que le tocan.
+[haz]
+Usa `rep` en las cuatro:
+
+1. `unos`: el número 1 repetido diez veces.
+2. `tres_veces`: el vector `frutas` entero, tres veces.
+3. `parejas`: cada fruta dos veces seguidas.
+4. `a_medida`: la primera fruta una vez, la segunda tres, la tercera dos y la cuarta cinco.
+[plantilla]
+frutas = c("manzana", "pera", "kiwi", "naranja")
+
+unos = ...
+tres_veces = ...
+parejas = ...
+a_medida = ...
+[solucion]
+frutas = c("manzana", "pera", "kiwi", "naranja")
+unos = rep(1, 10)
+tres_veces = rep(frutas, times=3)
+parejas = rep(frutas, each=2)
+a_medida = rep(frutas, c(1, 3, 2, 5))
+[pistas]
+- `times` repite el bloque completo y `each` repite elemento a elemento.
+- En la última, el segundo argumento es un vector con cuatro números: `c(1, 3, 2, 5)`.
+[comprueba]
+valor("unos")
+valor("tres_veces")
+valor("parejas")
+valor("a_medida")
+usa("rep")
+[variantes]
+frutas = c("uva", "limon", "higo", "melon")
+
+@ejercicio 2-4 corto
+titulo: Elegir elementos
+origen: Manual 3.3
+[aprende]
+Con corchetes eliges elementos por su posición:
+
+- `x[2]`: el segundo.
+- `x[c(1, 4)]`: el primero y el cuarto.
+- `x[3:5]`: del tercero al quinto.
+- `x[-1]`: todos menos el primero.
+[haz]
+A partir de `x`:
+
+1. `segundo`: el elemento de la posición 2.
+2. `dos_y_tres`: los de las posiciones 2 y 3.
+3. `del_tres_al_cinco`: los de las posiciones 3 a 5.
+4. `sin_el_cuarto`: todos menos el de la posición 4.
+[plantilla]
+x = c(2, 4, 5, 3, 1)
+
+segundo = ...
+dos_y_tres = ...
+del_tres_al_cinco = ...
+sin_el_cuarto = ...
+[solucion]
+x = c(2, 4, 5, 3, 1)
+segundo = x[2]
+dos_y_tres = x[c(2, 3)]
+del_tres_al_cinco = x[3:5]
+sin_el_cuarto = x[-4]
+[pistas]
+- Los corchetes van pegados al nombre: `x[2]`. Si quieres varias posiciones sueltas, necesitas `c()` dentro.
+- El signo menos quita esa posición: `x[-4]`.
+[comprueba]
+valor("segundo")
+valor("dos_y_tres")
+valor("del_tres_al_cinco")
+valor("sin_el_cuarto")
+[variantes]
+x = c(9, 8, 7, 6, 5)
+
+@ejercicio 2-5 medio
+titulo: Suma, producto y media de tus datos
+origen: Práctica 3, ejercicios 2 a 6
+[aprende]
+`sum(x)` suma, `prod(x)` multiplica y `length(x)` cuenta. La media es la suma dividida entre cuántos hay.
+
+Al pasar una fórmula a R, ve de dentro hacia fuera: primero el valor absoluto, luego el cubo y al final el logaritmo.
+[haz]
+Reúne al menos 10 datos numéricos que tengas a mano: tallas de zapatos, longitudes de ríos, edades…
+
+1. `m`: el vector con tus datos.
+2. `s`: la suma, con `sum`.
+3. `p`: el producto, con `prod`.
+4. `r`: el resultado de log(|p|^{3}) − s.
+5. `media`: la media, calculada con `s` y `length`, sin usar `mean`.
+[plantilla]
+# 1) Tus datos (10 o más)
+m = c(...)
+
+# 2) Suma
+
+
+# 3) Producto
+
+
+# 4) log(|p|^3) - s
+
+
+# 5) Media, con s y length
+
+[solucion]
+m = c(38, 41, 44, 39, 42, 40, 37, 43, 45, 36)
+s = sum(m)
+p = prod(m)
+r = log(abs(p)^3) - s
+media = s / length(m)
+[pistas]
+- `s = sum(m)` y `p = prod(m)`. Para la media, divide `s` entre el número de datos.
+- La fórmula es `r = log(abs(p)^3) - s`: el `- s` queda fuera del logaritmo.
+[comprueba]
+cumple(is.numeric(m) && length(m) >= 10, "`m` tiene al menos 10 números", "`m` debería ser un vector con 10 números o más.")
+cumple(igual(s, sum(m)), "`s` es la suma de `m`", "`s` no es la suma de `m`: usa sum(m).")
+cumple(igual(p, prod(m)), "`p` es el producto de `m`", "`p` no es el producto de `m`: usa prod(m).")
+cumple(igual(r, log(abs(prod(m))^3) - sum(m)), "`r` sigue la fórmula", "`r` no coincide con log(|p|³) − s. Revisa los paréntesis: primero abs(p), luego ^3 y luego log().")
+cumple(igual(media, sum(m) / length(m)), "`media` es la media de `m`", "`media` no es la suma dividida entre el número de datos.")
+usa("sum", "prod", "length")
+no_usa("mean", motivo="la práctica pide calcular la media con s y length")
+[variantes]
+m = c(3, 8, 1, 12, 7, 5, 9, 4, 6, 2)
+
+@ejercicio 2-6 corto
+titulo: La raíz que no existe
+origen: Práctica 3, ejercicio 7
+[aprende]
+La raíz de un número negativo no existe: `sqrt(-4)` da `NaN` y el aviso «Se han producido NaNs».
+
+Ojo con el orden: `-m^2` es −(m²), porque la potencia se hace antes que el signo.
+[haz]
+La plantilla calcula √(−m²) y falla. Corrígela para que `raiz` sea un número, usando `abs()`.
+[plantilla]
+m = 40.5
+raiz = sqrt(-m^2)
+[solucion]
+m = 40.5
+raiz = sqrt(abs(-m^2))
+[pistas]
+- Lo de dentro de la raíz es negativo. `abs()` lo convierte en positivo.
+- `abs()` va dentro de `sqrt()`: primero se arregla el signo y luego se hace la raíz.
+[comprueba]
+valor("raiz")
+[variantes]
+m = 12
+
+@ejercicio 2-7 medio
+titulo: Sumar del 1 al 10 de dos maneras
+origen: Práctica 3, ejercicios 9 a 12
+[aprende]
+Lo que cuesta diez líneas paso a paso se hace en una con un vector: `sum(1:10)`.
+
+Para sumar solo pares o impares, cambia el paso con `seq`.
+[haz]
+1. Completa la cadena `a1`, `a2`, `a3`… hasta `a10` para sumar del 1 al 10 paso a paso.
+2. `suma10`: lo mismo en una línea, con `:` y `sum`.
+3. `pares`: la suma de los pares entre 2 y 20, con `seq` y `sum`.
+4. `impares`: la suma de los impares entre 1 y 15, con `seq` y `sum`.
+[plantilla]
+# 1) Paso a paso, hasta a10
+a1 = 1
+a2 = 2 + a1
+a3 = 3 + a2
+
+
+# 2) En una línea
+suma10 = ...
+
+# 3) Pares entre 2 y 20
+pares = ...
+
+# 4) Impares entre 1 y 15
+impares = ...
+[solucion]
+a1 = 1
+a2 = 2 + a1
+a3 = 3 + a2
+a4 = 4 + a3
+a5 = 5 + a4
+a6 = 6 + a5
+a7 = 7 + a6
+a8 = 8 + a7
+a9 = 9 + a8
+a10 = 10 + a9
+suma10 = sum(1:10)
+pares = sum(seq(2, 20, 2))
+impares = sum(seq(1, 15, 2))
+[pistas]
+- Cada línea suma su número al resultado anterior: `a4 = 4 + a3`.
+- Los impares empiezan en 1 y también van de 2 en 2: `seq(1, 15, 2)`.
+[comprueba]
+valor("a10", "La cadena llega bien hasta `a10`: vale 55")
+valor("suma10")
+valor("pares")
+valor("impares")
+usa(":", "seq", "sum")
+
+@ejercicio 2-8 medio
+titulo: Operar con vectores enteros
+origen: Manual 3.4
+[aprende]
+Las operaciones entre vectores de la misma longitud se hacen elemento a elemento: `v + w`. Con un solo número se aplica a todos: `10 * v`.
+
+`mean(v)` es la media y `sd(v)` la desviación estándar.
+[haz]
+Con los vectores `v` y `w`:
+
+1. `suma`: `v` más `w`.
+2. `producto`: `v` por `w`.
+3. `por_diez`: `v` multiplicado por 10.
+4. `total` y `media`: la suma y la media de `v`.
+5. `desviacion`: la desviación estándar de `v`.
+6. `distancia`: cuánto se aleja cada valor de `v` de la media, siempre en positivo.
+[plantilla]
+v = c(32, 34, 54, 3456, 67, 12, 6, 5)
+w = c(2, 4, 5, 36, 7, 2, 3, 3)
+
+# 1 a 3) Operaciones elemento a elemento
+
+
+# 4 y 5) Resúmenes de v
+
+
+# 6) Distancia de cada valor a la media
+
+[solucion]
+v = c(32, 34, 54, 3456, 67, 12, 6, 5)
+w = c(2, 4, 5, 36, 7, 2, 3, 3)
+suma = v + w
+producto = v * w
+por_diez = 10 * v
+total = sum(v)
+media = mean(v)
+desviacion = sd(v)
+distancia = abs(v - media)
+[pistas]
+- `suma` y `producto` son vectores de 8 elementos. `total` y `media` son un solo número.
+- La distancia es el valor absoluto de la resta: `abs(v - media)`.
+[comprueba]
+valor("suma")
+valor("producto")
+valor("por_diez")
+valor("total")
+valor("media")
+valor("desviacion")
+valor("distancia")
+[variantes]
+v = c(1, 5, 2, 8, 3, 9, 4, 7); w = c(2, 2, 2, 2, 3, 3, 3, 3)
+
+@ejercicio 2-9 largo
+titulo: Un año de lluvia
+origen: Repaso del tramo
+[aprende]
+Tres funciones nuevas que salen mucho:
+
+- `which.max(x)` y `which.min(x)` dan la posición del máximo y del mínimo.
+- `cumsum(x)` va acumulando la suma.
+
+Con la posición puedes mirar en otro vector. Si `meses` y `lluvia` van en el mismo orden, `meses[which.max(lluvia)]` es el mes más lluvioso.
+[haz]
+Tienes la lluvia de cada mes en una estación, en mm:
+
+1. `total` y `media`: la suma y la media del año.
+2. `mes_max` y `mes_min`: los nombres del mes más lluvioso y del más seco.
+3. `porcentaje`: qué tanto por ciento del total cae cada mes.
+4. `acumulada`: la lluvia acumulada mes a mes.
+5. `verano`: la lluvia total de junio, julio y agosto.
+6. `sin_max`: el vector `lluvia` sin el mes más lluvioso.
+[plantilla]
+meses = c("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+lluvia = c(52, 44, 37, 48, 39, 14, 3, 6, 28, 61, 70, 58)
+
+# 1) Total y media del año
+
+
+# 2) Mes más lluvioso y mes más seco (el nombre, no el número)
+
+
+# 3) Porcentaje de cada mes
+
+
+# 4) Lluvia acumulada
+
+
+# 5) Total de junio a agosto
+
+
+# 6) Todos los meses menos el más lluvioso
+
+[solucion]
+meses = c("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+lluvia = c(52, 44, 37, 48, 39, 14, 3, 6, 28, 61, 70, 58)
+total = sum(lluvia)
+media = mean(lluvia)
+mes_max = meses[which.max(lluvia)]
+mes_min = meses[which.min(lluvia)]
+porcentaje = lluvia / total * 100
+acumulada = cumsum(lluvia)
+verano = sum(lluvia[6:8])
+sin_max = lluvia[-which.max(lluvia)]
+[pistas]
+- El porcentaje es un vector de 12 números: `lluvia / total * 100`. Para el verano, elige primero las posiciones 6 a 8 y luego suma.
+- Para quitar el máximo, usa su posición con un menos delante: `lluvia[-which.max(lluvia)]`.
+[comprueba]
+valor("total")
+valor("media")
+valor("mes_max")
+valor("mes_min")
+valor("porcentaje")
+valor("acumulada")
+valor("verano")
+valor("sin_max")
+[variantes]
+lluvia = c(10, 80, 37, 48, 39, 24, 5, 16, 28, 61, 7, 58)

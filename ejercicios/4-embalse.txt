@@ -1,0 +1,353 @@
+@nivel 4
+nombre: Embalse
+tema: Tablas de datos
+texto: Crear tablas, cargarlas desde un archivo o un Excel y filtrar una columna con otra.
+
+@ejercicio 4-1 corto
+titulo: Crear una tabla
+origen: Manual 4.1
+[aprende]
+Una tabla en R se llama data frame. Cada columna es un vector y todas tienen la misma longitud:
+
+    data.frame(nombre=c("a", "b"), valor=c(1, 2))
+
+`nrow(tabla)` dice cuántas filas tiene.
+[haz]
+1. Crea la tabla `rocas` con tres columnas:
+- `masa`: 132.0, 149.9, 120.7 y 101.4
+- `radio`: 11.1, 11.3, 11.9 y 11.7
+- `granito`: TRUE, TRUE, FALSE y FALSE
+2. `filas`: el número de filas de `rocas`, con `nrow`.
+[plantilla]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   ...)
+
+filas = ...
+[solucion]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   radio=c(11.1, 11.3, 11.9, 11.7),
+                   granito=c(TRUE, TRUE, FALSE, FALSE))
+filas = nrow(rocas)
+[pistas]
+- Dentro de `data.frame()` cada columna es `nombre=c(...)`, separada de la siguiente por una coma.
+- Vigila los paréntesis: cada `c(` cierra el suyo y al final se cierra el de `data.frame(`.
+[comprueba]
+valor("rocas")
+valor("filas")
+
+@ejercicio 4-2 corto
+titulo: Filas, columnas y $
+origen: Manual 3.3 y 4.1
+[aprende]
+En una tabla los corchetes llevan dos huecos: `tabla[fila, columna]`. Si dejas uno vacío, lo coge todo.
+
+- `tabla[2, ]`: la fila 2 entera.
+- `tabla$masa` o `tabla[, "masa"]`: la columna `masa`.
+- `tabla[1, 3]`: fila 1, columna 3.
+[haz]
+1. `fila2`: la segunda fila entera.
+2. `masas`: la columna `masa`.
+3. `dato`: lo que hay en la fila 1, columna 3.
+4. `radios`: los tres primeros valores de la columna `radio`.
+[plantilla]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   radio=c(11.1, 11.3, 11.9, 11.7),
+                   granito=c(TRUE, TRUE, FALSE, FALSE))
+
+fila2 = ...
+masas = ...
+dato = ...
+radios = ...
+[solucion]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   radio=c(11.1, 11.3, 11.9, 11.7),
+                   granito=c(TRUE, TRUE, FALSE, FALSE))
+fila2 = rocas[2, ]
+masas = rocas$masa
+dato = rocas[1, 3]
+radios = rocas$radio[1:3]
+[pistas]
+- La coma es obligatoria aunque un hueco quede vacío: `rocas[2, ]`.
+- `rocas$radio` ya es un vector, así que puedes elegir posiciones con `[1:3]`.
+[comprueba]
+valor("fila2")
+valor("masas")
+valor("dato")
+valor("radios")
+[variantes]
+rocas = data.frame(masa=c(1, 2, 3, 4), radio=c(5, 6, 7, 8), granito=c(FALSE, TRUE, TRUE, FALSE))
+
+@ejercicio 4-3 corto
+titulo: Filtrar una columna con otra
+origen: Manual 4.1
+[aprende]
+Es lo mismo que filtrar un vector con otro, pero con columnas:
+
+    tabla$masa[tabla$granito == TRUE]
+
+Se lee «la masa de las filas donde granito es verdadero». Esta línea es la base de las prácticas 4 y 5.
+[haz]
+1. `masa_granito`: la masa de las rocas que son granito.
+2. `media_granito`: la media de esas masas.
+3. `radio_pesadas`: el radio de las rocas con más de 125 de masa.
+[plantilla]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   radio=c(11.1, 11.3, 11.9, 11.7),
+                   granito=c(TRUE, TRUE, FALSE, FALSE))
+
+masa_granito = ...
+media_granito = ...
+radio_pesadas = ...
+[solucion]
+rocas = data.frame(masa=c(132.0, 149.9, 120.7, 101.4),
+                   radio=c(11.1, 11.3, 11.9, 11.7),
+                   granito=c(TRUE, TRUE, FALSE, FALSE))
+masa_granito = rocas$masa[rocas$granito == TRUE]
+media_granito = mean(masa_granito)
+radio_pesadas = rocas$radio[rocas$masa > 125]
+[pistas]
+- Delante de los corchetes, la columna que quieres. Dentro, la condición con la otra columna.
+- `rocas$` hay que ponerlo las dos veces: `rocas$radio[rocas$masa > 125]`.
+[comprueba]
+valor("masa_granito")
+valor("media_granito")
+valor("radio_pesadas")
+[variantes]
+rocas = data.frame(masa=c(200, 100, 150, 90), radio=c(5, 6, 7, 8), granito=c(FALSE, TRUE, TRUE, FALSE))
+
+@ejercicio 4-4 corto
+titulo: Leer un archivo de texto
+origen: Manual 4.2
+[aprende]
+`read.table()` convierte un archivo de texto en una tabla. Necesita saber dos cosas:
+
+- `header=TRUE`: la primera línea tiene los nombres de las columnas.
+- `sep=","`: las columnas van separadas por comas.
+
+El archivo puede estar en tu ordenador (en el directorio de trabajo) o en internet, como aquí.
+[haz]
+El archivo `piedras.txt` empieza así:
+
+    masa,radio,granito
+    132.0,11.1,TRUE
+    149.9,11.3,TRUE
+
+1. `piedras`: la tabla leída con `read.table`.
+2. `n`: cuántas filas tiene.
+3. `masa_max`: la mayor masa.
+[plantilla]
+archivo = "{{datos}}/piedras.txt"
+
+piedras = read.table(archivo, ...)
+
+n = ...
+masa_max = ...
+[solucion]
+archivo = "{{datos}}/piedras.txt"
+piedras = read.table(archivo, header=TRUE, sep=",")
+n = nrow(piedras)
+masa_max = max(piedras$masa)
+[pistas]
+- Sin `header=TRUE` los nombres se cuelan como si fueran datos. Sin `sep=","` sale una sola columna.
+- `read.table(archivo, header=TRUE, sep=",")`.
+[comprueba]
+valor("piedras")
+valor("n")
+valor("masa_max")
+[datos]
+archivos
+
+@ejercicio 4-5 medio
+titulo: Cargar el Excel de la empresa
+origen: Práctica 5, ejercicio 1
+[aprende]
+Hay varias formas de traer un Excel a R:
+
+- Con el menú de RStudio: File, Import Dataset, From Excel.
+- Con la librería xlsx: `read.xlsx("hoja_empresa.xlsx", sheetIndex=1)`.
+- Guardándolo como CSV y leyéndolo con `read.csv()`.
+
+La plantilla ya trae una línea que carga los datos desde la web y funciona en cualquier ordenador.
+
+`names(tabla)` da los nombres de las columnas. Si un nombre tiene espacios, va entre comillas invertidas: ``hoja_empresa$`Annual Salary` ``.
+[haz]
+1. Carga `hoja_empresa` con la línea de la plantilla o a tu manera.
+2. `columnas`: los nombres de las columnas.
+3. `empleados`: cuántos empleados hay (uno por fila).
+4. `edad_media`: la media de la columna `Age`.
+5. `sueldo_medio` y `sueldo_max`: la media y el máximo de `Annual Salary`.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 2) Nombres de las columnas
+
+
+# 3) Número de empleados
+
+
+# 4) Edad media
+
+
+# 5) Sueldo medio y sueldo máximo
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+columnas = names(hoja_empresa)
+empleados = nrow(hoja_empresa)
+edad_media = mean(hoja_empresa$Age)
+sueldo_medio = mean(hoja_empresa$`Annual Salary`)
+sueldo_max = max(hoja_empresa$`Annual Salary`)
+[pistas]
+- La comilla invertida está en la tecla de la derecha de la P, la del acento grave. Púlsala y después el espacio.
+- RStudio te ayuda: escribe `hoja_empresa$` y elige la columna de la lista.
+[comprueba]
+cumple(igual(columnas, names(hoja_empresa)), "`columnas` tiene los nombres", "`columnas` no coincide con los nombres de la tabla: usa names(hoja_empresa).")
+valor("empleados")
+valor("edad_media")
+valor("sueldo_medio")
+valor("sueldo_max")
+[datos]
+empresa
+
+@ejercicio 4-6 medio
+titulo: China y Marketing en Seattle
+origen: Práctica 5, ejercicio 2 a) y b)
+[aprende]
+La receta para «la media de A de los que cumplen B»:
+
+    mean(tabla$A[tabla$B == "algo"])
+
+Si hay que cumplir dos cosas, se unen con `&`. El texto tiene que estar igual que en la tabla, con sus mayúsculas.
+[haz]
+1. `edad_china`: la edad media de los empleados que trabajan en China.
+2. `edad_marketing`: la edad media de los del departamento de Marketing en la ciudad de Seattle.
+3. `n_marketing`: cuántos empleados son esos últimos.
+
+Las columnas que necesitas son `Age`, `Country`, `Department` y `City`.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1) Edad media en China
+edad_china = ...
+
+# 2) Edad media de Marketing en Seattle
+edad_marketing = ...
+
+# 3) Cuántos son
+n_marketing = ...
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+edad_china = mean(hoja_empresa$Age[hoja_empresa$Country == "China"])
+edades = hoja_empresa$Age[hoja_empresa$Department == "Marketing" & hoja_empresa$City == "Seattle"]
+edad_marketing = mean(edades)
+n_marketing = length(edades)
+[pistas]
+- La primera es la receta tal cual: `mean(hoja_empresa$Age[hoja_empresa$Country == "China"])`.
+- Guarda antes las edades de Marketing en Seattle en una variable. Así sacas la media y el número sin repetir la condición.
+[comprueba]
+valor("edad_china")
+valor("edad_marketing")
+valor("n_marketing")
+[datos]
+empresa
+
+@ejercicio 4-7 medio
+titulo: Directores en Brasil
+origen: Práctica 5, ejercicio 2 c)
+[aprende]
+Las columnas con espacios llevan comillas invertidas también dentro de la condición:
+
+    tabla$`Annual Salary`[tabla$`Job Title` == "Director"]
+
+Y `which.max()` sirve para saber quién tiene el máximo: da la fila.
+[haz]
+1. `sueldo_directores`: el sueldo medio de los empleados con puesto Director que trabajan en Brazil.
+2. `max_directores`: el sueldo más alto de ese grupo.
+3. `ciudad_top`: la ciudad de la persona que más cobra de toda la empresa.
+[plantilla]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+
+# 1) Sueldo medio de los directores en Brasil
+
+
+# 2) El sueldo más alto de ese grupo
+
+
+# 3) Ciudad de quien más cobra en toda la empresa
+
+[solucion]
+hoja_empresa = read.csv("{{datos}}/hoja_empresa.csv", check.names=FALSE)
+sueldos = hoja_empresa$`Annual Salary`[hoja_empresa$`Job Title` == "Director" & hoja_empresa$Country == "Brazil"]
+sueldo_directores = mean(sueldos)
+max_directores = max(sueldos)
+ciudad_top = hoja_empresa$City[which.max(hoja_empresa$`Annual Salary`)]
+[pistas]
+- El puesto está en la columna `Job Title` y el país en `Country`. En los datos pone Brazil, con z.
+- Para la ciudad: `hoja_empresa$City[...]` y dentro la posición del sueldo máximo.
+[comprueba]
+valor("sueldo_directores")
+valor("max_directores")
+valor("ciudad_top")
+[datos]
+empresa
+
+@ejercicio 4-8 largo
+titulo: Volcanes por años
+origen: Práctica 4, partes 1, 2 y 3 a) b)
+[aprende]
+Aquí se junta todo lo del tramo con los datos reales de la práctica 4. Cada fila es una erupción.
+
+Para un intervalo de años con los dos extremos incluidos: `y >= 1940 & y <= 2000`. Con `which()` obtienes los índices, que son las posiciones de las filas.
+[haz]
+1. `y`: la columna `Year`.
+2. `posteriores`: vector lógico con `TRUE` si el año es posterior a 1920.
+3. `antiguas`: los años de las erupciones anteriores a 1900.
+4. `cuantas`: cuántas erupciones hay después de 1900.
+5. `indices`: los índices de las erupciones entre 1940 y 2000, ambos incluidos.
+6. `nombres`: los nombres (`Name`) de los volcanes de esas erupciones.
+7. `n_nombres`: cuántas erupciones son.
+[plantilla]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+
+# 1) Columna de años
+
+
+# 2) TRUE si es posterior a 1920
+
+
+# 3) Años de las erupciones anteriores a 1900
+
+
+# 4) Cuántas hay después de 1900
+
+
+# 5) Índices entre 1940 y 2000
+
+
+# 6) Nombres de esos volcanes
+
+
+# 7) Cuántas erupciones son
+
+[solucion]
+volcano.events = read.csv("{{datos}}/volcano-events.csv", check.names=FALSE)
+y = volcano.events$Year
+posteriores = y > 1920
+antiguas = y[y < 1900]
+cuantas = length(y[y > 1900])
+indices = which(y >= 1940 & y <= 2000)
+nombres = volcano.events$Name[indices]
+n_nombres = length(nombres)
+[pistas]
+- Empieza por `y = volcano.events$Year` y trabaja con `y`, que es un vector normal.
+- `indices = which(y >= 1940 & y <= 2000)` y después `volcano.events$Name[indices]`.
+[comprueba]
+valor("y")
+valor("posteriores")
+valor("antiguas")
+valor("cuantas")
+cumple(igual(if (is.logical(indices)) which(indices) else indices, which(volcano.events$Year >= 1940 & volcano.events$Year <= 2000)), "`indices` marca las erupciones de 1940 a 2000", "`indices` no señala las erupciones de 1940 a 2000. Los dos años cuentan: usa >= y <=.")
+valor("nombres")
+valor("n_nombres")
+[datos]
+volcanes
