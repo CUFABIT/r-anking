@@ -28,7 +28,7 @@ function fila(e, sigue) {
   const vale = p.hecho ? `${p.puntos} de ${e.puntos}` : plural(progreso.calcula(e.puntos, p), 'punto', 'puntos');
   return `<li><a class="parada ${estado}${sigue ? ' sigue' : ''}" href="#/e/${e.id}" data-id="${e.id}">
     <span class="num">${e.id}</span>
-    <span class="que">${linea(e.titulo)}${sigue ? ' <em>Sigue por aquí</em>' : ''}</span>
+    <span class="que">${linea(e.titulo)}${sigue ? ` <em>${progreso.hechos() ? 'Sigue' : 'Empieza'} por aquí</em>` : ''}</span>
     <span class="tam">${e.tam}</span>
     <span class="pts">${vale}${p.hecho ? '<span class="oculto"> puntos, hecho</span>' : ''}</span></a></li>`;
 }
