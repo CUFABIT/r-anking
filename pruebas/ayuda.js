@@ -11,16 +11,16 @@ window.prueba = async (codigo, espera = 40000) => {
 };
 
 // Pasa por el R del navegador todos los ejercicios y todos los casos de casos.txt.
-// Uso: await import('/pruebas/ayuda.js'); await bateria([1, 2])
+// Uso, con la web abierta: await import('./pruebas/ayuda.js'); await bateria([1, 2])
 window.bateria = async (solo) => {
-  const { corrige, BASE_DATOS } = await import('/js/corrector.js');
-  const { ARCHIVOS, leeNivel, conDatos } = await import('/js/ejercicios.js');
-  const { plantilla } = await import('/js/texto.js');
-  const { explica } = await import('/js/errores.js');
-  const leer = async (r) => (await fetch(r)).text();
+  const { corrige, BASE_DATOS } = await import('../js/corrector.js');
+  const { ARCHIVOS, leeNivel, conDatos } = await import('../js/ejercicios.js');
+  const { plantilla } = await import('../js/texto.js');
+  const { explica } = await import('../js/errores.js');
+  const leer = async (r) => (await fetch(new URL(r, import.meta.url))).text();
   const casos = {};
   let caso = null;
-  for (const l of (await leer('/pruebas/casos.txt')).split(/\r?\n/)) {
+  for (const l of (await leer('casos.txt')).split(/\r?\n/)) {
     const m = l.match(/^@(\d+-\d+) (vale|falla)\s*(.*)$/);
     if (m) (casos[m[1]] ||= []).push(caso = { modo: m[2], espera: m[3], codigo: [] });
     else if (caso && !l.startsWith('##')) caso.codigo.push(l);
@@ -30,7 +30,7 @@ window.bateria = async (solo) => {
   let n = 0;
   const t0 = performance.now();
   for (const a of ARCHIVOS) {
-    const nivel = leeNivel(await leer(`/ejercicios/${a}.txt`));
+    const nivel = leeNivel(await leer(`../ejercicios/${a}.txt`));
     if (!solo.includes(nivel.n)) continue;
     for (const e of nivel.ejercicios) {
       const vacia = await corrige(e, plantilla(e, BASE_DATOS));
