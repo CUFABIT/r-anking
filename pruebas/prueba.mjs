@@ -12,7 +12,7 @@ import { escrito, filas } from '../supabase/genera.mjs';
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const rscript = process.argv[2] || 'Rscript';
 const solo = process.argv[3]?.split(',').map(Number);
-const dir = join(tmpdir(), 'erre-que-erre-pruebas');
+const dir = join(tmpdir(), 'r-anking-pruebas');
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 

@@ -1,4 +1,4 @@
--- Podio de «Erre que erre»
+-- Podio de «R-anking»
 --
 -- 1. Escribe entre las comillas de aquí abajo el código que repartirás a tu grupo.
 -- 2. Copia todo este archivo en Supabase > SQL Editor y pulsa Run.

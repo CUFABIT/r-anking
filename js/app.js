@@ -43,7 +43,7 @@ function inicio() {
       <svg class="rio" aria-hidden="true"></svg>
       <section class="portada">
         <span class="nacimiento" aria-hidden="true"><img class="relieve" src="img/relieve.svg" alt="" width="870" height="610"></span>
-        <h1>Erre que erre</h1>
+        <h1>R-anking</h1>
         <p class="lema">Aprende R bajando un río: ${todos.length} ejercicios, desde una suma en el manantial hasta un examen entero en el mar.</p>
         <p>Los haces en tu ordenador con R, sueltas aquí el archivo y se corrige al momento.</p>
         <p class="acciones">${sigue ? `<a class="boton grande" href="#/e/${sigue.id}">${llevas ? `Seguir por el ${sigue.id}` : 'Empezar por el 1-1'}</a>` : '<strong>Has llegado al mar. Ya puedes con el examen.</strong>'}
@@ -340,7 +340,7 @@ function pinta() {
   const [, vista, nombre] = RUTAS.find(([r]) => r.test(ruta)) ?? [null, perdido, 'No encontrado'];
   const resultado = vista(ruta.match(/^e\/(.+)$/)?.[1]);
   const titulo = typeof resultado === 'string' ? resultado : nombre;
-  document.title = titulo ? `${titulo} | Erre que erre` : 'Erre que erre';
+  document.title = titulo ? `${titulo} | R-anking` : 'R-anking';
   document.body.className = ruta === '' ? 'en-rio' : '';
   for (const a of document.querySelectorAll('.barra nav a')) {
     if (a.dataset.ruta === ruta) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

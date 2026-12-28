@@ -61,6 +61,7 @@ sup, sub { line-height: 0; }
 /* Barra y pie */
 .barra { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 2rem; padding: .7rem clamp(1rem, 3vw, 2rem); }
 .en-rio .barra { background: var(--nivel-1); }
+.marca-sitio, .portada h1 { white-space: nowrap; }
 .marca-sitio { font: italic 700 1.5rem/1.2 var(--mapa); text-decoration: none; }
 .en-rio .marca-sitio { display: none; }
 .barra nav { display: flex; gap: 1.4rem; }

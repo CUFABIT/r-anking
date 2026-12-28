@@ -1,6 +1,6 @@
-# Erre que erre
+# R-anking
 
-Web para aprender R haciendo ejercicios: **https://cufabit.github.io/erre-que-erre/**
+Web para aprender R haciendo ejercicios: **https://cufabit.github.io/r-anking/**
 
 Son 67 ejercicios ordenados de menos a más, desde una suma hasta un examen entero. Cada uno se hace en tu ordenador con R o RStudio: descargas la plantilla, la completas, la guardas y sueltas el archivo en la web. La web lo ejecuta en tu propio navegador, te dice qué está bien y qué falla, y suma los puntos.
 
