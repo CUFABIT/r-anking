@@ -4,6 +4,7 @@ import * as progreso from './progreso.js';
 import * as motor from './corrector.js';
 import { esc, linea, html, pintaR, plantilla, nombreArchivo } from './texto.js';
 import { explica, limpio } from './errores.js';
+import { rayos, lineas, rotulo, estrella, confeti } from './adornos.js';
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const puntos = (n) => plural(n, 'punto', 'puntos');
@@ -19,13 +20,15 @@ let actual = null;   // { e, raiz, siguiente, archivo, cambiado }
 export function vista(e, nivel, siguiente) {
   const datos = archivosDe(e);
   return `
-  <article class="ficha" style="--tinte: var(--nivel-${e.nivel})">
+  <article class="ficha n${e.nivel}">
     <header class="ficha-cabeza">
+      <div class="suelo">${lineas(e.nivel)}</div>
       <div class="hoja-ficha">
-        <p class="agua-nombre"><a href="#/">${nivel.nombre}</a></p>
-        <nav class="tira" aria-label="Ejercicios de este tramo">${tira(e, nivel)}</nav>
+        <p class="de-nivel"><a href="#/"><b class="chapa" aria-hidden="true">${nivel.n}</b> ${rotulo(nivel.nombre, 'oro')}</a></p>
+        <nav class="tira" aria-label="Ejercicios de este nivel">${tira(e, nivel)}</nav>
         <h1>${esc(e.id)} ${linea(e.titulo)}</h1>
         <p class="origen">${{ corto: 'Ejercicio corto', medio: 'Ejercicio medio', largo: 'Ejercicio largo', simulacro: 'Simulacro de examen' }[e.tam]} de ${puntos(e.puntos)}. ${esc(e.origen)}.</p>
+        <div class="premio" id="premio"></div>
       </div>
     </header>
     <div class="hoja-ficha dos">
@@ -36,15 +39,16 @@ export function vista(e, nivel, siguiente) {
       </div>
       <div class="entrega">
         <ol class="pasos">
-          <li><h2>Descarga la plantilla</h2>
+          <li class="caja"><h2>¡Baja la plantilla!</h2>
             <p><button class="boton" data-accion="descarga">Descargar ${nombreArchivo(e)}</button> <button class="enlace" data-accion="copia">Copiar el código</button></p>
             ${datos.length ? `<p class="menor">Lee los datos de internet. Si no tienes conexión, bájate ${datos.map((a) => `<a href="datos/${a}" download>${a}</a>`).join(' y ')}.</p>` : ''}
           </li>
-          <li><h2>Resuélvela en R y guárdala</h2></li>
-          <li><h2>Suelta aquí tu archivo</h2>
+          <li class="caja"><h2>¡Resuélvela en R!</h2>
+            <p>Escribe tus respuestas en RStudio y guarda con Ctrl+S. La primera línea, ¡ni tocarla!</p></li>
+          <li class="caja"><h2>¡Suéltala aquí!</h2>
             <div class="zona" id="zona">
               <p><button class="boton hueco" data-accion="elige">Elegir archivo</button> <button class="boton hueco" data-accion="pega">Pegar código</button></p>
-              <p class="menor">También puedes arrastrarlo a cualquier parte de la página o pegar el código con Ctrl+V.</p>
+              <p class="menor">También puedes arrastrarla a cualquier parte de la página o pegar el código con Ctrl+V.</p>
             </div>
             <form class="pegado" id="pegado" hidden>
               <label for="codigo">Tu código</label>
@@ -65,7 +69,7 @@ function tira(e, nivel) {
   return nivel.ejercicios.map((x) => {
     const estado = estadoDe(x.id);
     const dice = { hecho: 'hecho', empezado: 'empezado', nuevo: 'sin hacer' }[estado];
-    return `<a href="#/e/${x.id}" class="${estado}" ${x.id === e.id ? 'aria-current="page"' : ''} title="${esc(x.titulo)}"><span class="punto" aria-hidden="true"></span><span>${x.id.split('-')[1]}</span><span class="oculto">: ${esc(x.titulo)}, ${dice}</span></a>`;
+    return `<a href="#/e/${x.id}" class="${estado}" ${x.id === e.id ? 'aria-current="page"' : ''} title="${esc(x.titulo)}"><span>${x.id.split('-')[1]}</span><span class="oculto">: ${esc(x.titulo)}, ${dice}</span></a>`;
   }).join('');
 }
 
@@ -172,7 +176,7 @@ export async function entrega(codigo, nombre = null) {
     pintaPistas();
     pintaValor();
     $('.tira').innerHTML = tira(e, actual.nivel);
-    document.dispatchEvent(new CustomEvent('eqe:puntos'));
+    document.dispatchEvent(new CustomEvent('eqe:puntos', { detail: ganados ?? 0 }));
   } catch (error) {
     console.error(error);
     if (enFicha() === e) muestra('aviso', 'No se ha podido cargar R. Comprueba la conexión y vuelve a soltar el archivo; no cuenta como fallo.');
@@ -185,7 +189,7 @@ function muestra(tipo, texto) {
   const caja = $('#resultado');
   caja.hidden = false;
   caja.className = `resultado ${tipo}`;
-  caja.innerHTML = `<p>${linea(texto)}</p>`;
+  caja.innerHTML = `<div class="suelo">${lineas(tipo === 'espera' ? 12 : 11)}</div><div class="dentro"><p>${linea(texto)}</p></div>`;
 }
 
 function pintaValor() {
@@ -193,10 +197,11 @@ function pintaValor() {
   const p = progreso.de(e.id);
   const ahora = progreso.calcula(e.puntos, p);
   const culpa = [p.fallos && plural(p.fallos, 'fallo', 'fallos'), p.pistas && plural(p.pistas, 'pista', 'pistas')].filter(Boolean).join(' y ');
+  $('#premio').innerHTML = p.hecho ? estrella(`+${p.puntos}`, '¡tuyos!', 'ganada') : p.vista ? '' : estrella(`+${ahora}`, ahora === 1 ? 'punto' : 'puntos');
   $('#valor').textContent = p.hecho ? `Hecho, con ${puntos(p.puntos)}. Puedes repetirlo cuando quieras: los puntos ya no cambian.`
     : p.vista ? 'Has visto la solución, así que ya no da puntos. Hazlo igualmente: es como se aprende.'
       : ahora < e.puntos ? `Ahora vale ${ahora} de ${puntos(e.puntos)} (${culpa}).`
-        : `Vale ${puntos(e.puntos)}. Cada fallo resta un 10 % y cada pista un 15 %, pero nunca baja de la mitad.`;
+        : `Vale ${puntos(e.puntos)}. Cada fallo resta un 10 % y cada pista un 15 %, pero nunca baja de la mitad.`;
 }
 
 function pintaPistas() {
@@ -209,11 +214,11 @@ function pintaPistas() {
   if (libre) {
     extra = `<h3>Una solución</h3><pre><code>${pintaR(plantilla({ ...e, plantilla: e.solucion, haz: '' }, motor.BASE_DATOS).split('\n').slice(6).join('\n').trim())}</code></pre>`;
   } else {
-    if (vistas < e.pistas.length) extra += `<button class="enlace" data-accion="pista">${vistas ? 'Otra pista' : 'Dame una pista'} (resta un 15 %)</button> `;
+    if (vistas < e.pistas.length) extra += `<button class="enlace" data-accion="pista">${vistas ? 'Otra pista' : 'Dame una pista'} (resta un 15 %)</button> `;
     extra += `<button class="enlace" data-accion="solucion">Ver la solución</button>
       <p class="seguro" hidden>Si la ves, este ejercicio ya no te dará puntos. <button class="boton hueco" data-accion="si-solucion">Verla</button> <button class="enlace" data-accion="no-solucion">Mejor no</button></p>`;
   }
-  $('#pistas').innerHTML = `<h2>${libre ? 'Pistas y solución' : '¿Atascado?'}</h2>${lista ? `<ul>${lista}</ul>` : ''}${extra}`;
+  $('#pistas').innerHTML = `<h2>${libre ? 'Pistas y solución' : '¿Te atascas?'}</h2>${lista ? `<ul>${lista}</ul>` : ''}${extra}`;
 }
 
 function trozoDeCodigo(codigo, n) {
@@ -222,14 +227,14 @@ function trozoDeCodigo(codigo, n) {
   return `<pre class="trozo">${lineas.slice(desde - 1, n + 1).map((l, i) => `<span class="${desde + i === n ? 'aqui' : ''}"><b>${desde + i}</b>${esc(l) || ' '}</span>`).join('')}</pre>`;
 }
 
-function pintaPrueba(p, codigo) {
+function pintaPrueba(p, codigo, i) {
   const m = p.texto.match(/^(.*da error: )(.*)$/s);
   const ayuda = !p.ok && m ? explica(m[2], codigo) : null;
-  return `<li class="${p.ok ? 'bien' : 'mal'}"><span class="oculto">${p.ok ? 'Bien: ' : 'Mal: '}</span>${linea(p.texto)}${ayuda ? ` ${linea(ayuda)}` : ''}</li>`;
+  return `<li class="${p.ok ? 'bien' : 'mal'}" style="--i: ${i}"><span class="oculto">${p.ok ? 'Bien: ' : 'Mal: '}</span>${linea(p.texto)}${ayuda ? ` ${linea(ayuda)}` : ''}</li>`;
 }
 
 function pintaResultado(r, codigo, nombre, ganados, antes) {
-  const { e, siguiente } = actual;
+  const { e, nivel, siguiente } = actual;
   const pruebas = r.pruebas ?? [];
   const cortadas = pruebas.filter((p) => p.cortada);
   const visibles = pruebas.filter((p) => !cortadas.includes(p));
@@ -238,10 +243,11 @@ function pintaResultado(r, codigo, nombre, ganados, antes) {
   let titulo;
   let texto = '';
   if (r.superado) {
-    titulo = ganados ? `Superado: ${puntos(ganados)} más` : 'Superado';
+    titulo = '¡Superado!';
     texto = ganados === null ? 'Ya lo tenías hecho, así que tus puntos no cambian.'
       : antes.vista ? 'Sin puntos, porque habías visto la solución. Lo que cuenta es que ya te sale.'
-        : ganados === e.puntos ? 'Todos los puntos, y a la primera.' : '';
+        : ganados === e.puntos ? `${puntos(ganados)} más. ¡Todos, y a la primera!` : `${puntos(ganados)} más.`;
+    if (ganados !== null && nivel.ejercicios.every((x) => progreso.de(x.id).hecho)) texto += ` <strong>¡Nivel ${nivel.n} completo!</strong>`;
   } else if (r.estado === 'sin_tocar') {
     titulo = 'La plantilla está sin rellenar';
     texto = 'Complétala en R, guárdala y vuelve a soltarla. Esto no cuenta como fallo.';
@@ -251,7 +257,7 @@ function pintaResultado(r, codigo, nombre, ganados, antes) {
   } else if (r.error?.tipo === 'tiempo') titulo = 'Tu script no termina';
   else if (r.estado === 'sintaxis') titulo = n ? `R no entiende la línea ${n}` : 'R no entiende el script';
   else if (r.error) titulo = n ? `R se para en la línea ${n}` : 'R se ha parado';
-  else titulo = bien ? `${bien} de ${pruebas.length} bien` : 'Todavía no';
+  else titulo = bien ? `¡Casi! ${bien} de ${pruebas.length} bien` : 'Todavía no';
 
   let error = '';
   if (r.error) {
@@ -264,22 +270,27 @@ function pintaResultado(r, codigo, nombre, ganados, antes) {
     return `<li><strong>Aviso en la línea ${a.linea}.</strong> ${ayuda ? linea(ayuda) : esc(limpio(a.mensaje))}</li>`;
   }).join('');
 
+  let boton = '';
+  if (r.superado && siguiente) boton = `<a class="boton grande" href="#/e/${siguiente.id}">¡A por el ${siguiente.id}!</a>`;
+  else if (!r.superado && actual.archivo) boton = `<button class="boton hueco" data-accion="otravez">Corregir otra vez ${esc(nombre ?? '')}</button>`;
+
   const caja = $('#resultado');
   caja.hidden = false;
   caja.className = `resultado ${r.superado ? 'superado' : ['sin_tocar', 'vacio'].includes(r.estado) ? 'aviso' : 'fallado'}`;
   caja.innerHTML = `
-    <h2>${titulo}</h2>
-    ${texto ? `<p>${texto}</p>` : ''}
+    <div class="suelo">${r.superado ? rayos(3) : lineas(9)}</div>
+    <h2>${rotulo(titulo, `parte ${r.superado ? 'verde' : r.error || pruebas.length ? 'rojo' : 'oro'}`)}</h2>
+    ${ganados ? `<p class="mas" aria-hidden="true">${rotulo(`+${ganados}`, 'oro')}</p>` : ''}
+    <div class="dentro">
+    ${texto ? `<p class="dice">${texto}</p>` : ''}
     ${error}
-    ${visibles.length ? `<ul class="pruebas">${visibles.map((p) => pintaPrueba(p, codigo)).join('')}</ul>` : ''}
+    ${visibles.length ? `<ul class="pruebas">${visibles.map((p, i) => pintaPrueba(p, codigo, i)).join('')}</ul>` : ''}
     ${cortadas.length ? '<p class="menor">El resto se podrá comprobar cuando arregles eso.</p>' : ''}
     ${avisos ? `<ul class="avisos">${avisos}</ul>` : ''}
     <div class="graficas"></div>
     ${r.consola?.length ? `<details><summary>Ver la consola</summary><pre class="consola">${esc(r.consola.join('\n'))}</pre></details>` : ''}
-    <p class="acciones">
-      ${r.superado && siguiente ? `<a class="boton" href="#/e/${siguiente.id}">Siguiente: ${siguiente.id}</a>` : ''}
-      ${!r.superado && actual.archivo ? `<button class="boton hueco" data-accion="otravez">Corregir otra vez ${esc(nombre ?? '')}</button>` : ''}
-    </p>`;
+    ${boton ? `<p class="acciones">${boton}</p>` : ''}
+    </div>`;
   const marco = caja.querySelector('.graficas');
   (r.imagenes ?? []).slice(0, 8).forEach((img, i) => {
     const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
@@ -288,7 +299,10 @@ function pintaResultado(r, codigo, nombre, ganados, antes) {
     c.getContext('2d').drawImage(img, 0, 0);
     marco.append(c);
   });
+  // Lo primero que está mal se rodea con rotulador, como en el anuncio.
+  caja.querySelector('.pruebas .mal')?.insertAdjacentHTML('beforeend', '<svg class="cerco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M52 1C24 0 5 1 2 22C0 42 0 62 2 80C5 98 26 99 52 99C78 99 95 99 98 79C100 60 100 40 98 21C95 2 70 -1 34 5"/></svg>');
   caja.focus({ preventScroll: true });
   const arriba = caja.getBoundingClientRect().top;
-  if (arriba < 0 || arriba > innerHeight * 0.6) caja.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (arriba < 60 || arriba > innerHeight * 0.45) caja.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (ganados) setTimeout(() => { if (caja.isConnected) { const m = caja.getBoundingClientRect(); confeti(m.left + m.width / 2, Math.min(innerHeight * 0.7, Math.max(140, m.top + 90))); } }, 450);
 }

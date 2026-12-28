@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R-anking</title>
 <meta name="description" content="67 ejercicios de R que se corrigen solos: de una suma a un examen completo.">
-<meta name="theme-color" content="#dfe9ea">
+<meta name="theme-color" content="#0d1a21">
 <meta property="og:type" content="website">
 <meta property="og:title" content="R-anking">
 <meta property="og:description" content="67 ejercicios de R que se corrigen solos: de una suma a un examen completo.">
@@ -16,29 +16,30 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="img/logo.svg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,500;1,700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Exo+2:ital,wght@1,700;1,800;1,900&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
 <header class="barra">
-  <a class="marca-sitio" href="#/">R-anking</a>
+  <a class="marca-sitio" href="#/"><img src="img/logo.svg" alt="R-anking" width="1120" height="320"></a>
   <nav aria-label="Principal">
-    <a href="#/" data-ruta="">Río</a>
+    <a href="#/" data-ruta="">Niveles</a>
     <a href="#/podio" data-ruta="podio">Podio</a>
     <a href="#/chuleta" data-ruta="chuleta">Chuleta</a>
   </nav>
-  <p class="quien" id="quien"></p>
+  <div class="quien" id="quien"></div>
 </header>
 <main id="principal" tabindex="-1">
   <p class="cargando">Cargando los ejercicios…</p>
   <noscript><p class="cargando">Esta web necesita JavaScript para corregir los ejercicios.</p></noscript>
 </main>
 <footer class="fondo">
-  <p>Si aún no tienes R, instala primero <a href="https://cran.r-project.org/">R</a> y después <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>. Los dos son gratis.</p>
-  <p>El relieve de la portada es <code>volcano</code>, un volcán que viene dentro de R. Escribe <code>contour(volcano)</code> y lo verás.</p>
+  <p>Ordenador con R no incluido: si aún no lo tienes, instala primero <a href="https://cran.r-project.org/">R</a> y después <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>. Los dos son gratis.</p>
+  <p>El relieve del Manantial es <code>volcano</code>, un volcán que viene dentro de R. Escribe <code>contour(volcano)</code> y lo verás.</p>
 </footer>
 <div class="soltar" id="soltar" hidden><p>Suelta el archivo y lo corrijo</p></div>
 </body>
