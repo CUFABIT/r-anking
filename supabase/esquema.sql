@@ -122,14 +122,14 @@ begin
     end if;
     select * into a from privado.ajustes for update;
     if a.desde < now() - interval '15 minutes' then
-      update privado.ajustes set fallos = 0, desde = now();
+      update privado.ajustes set fallos = 0, desde = now() where unica;
       a.fallos := 0;
     end if;
     if a.fallos >= 20 then
       return json_build_object('error', 'espera');
     end if;
     if a.codigo <> extensions.crypt(lower(btrim(p_codigo)), a.codigo) then
-      update privado.ajustes set fallos = fallos + 1;
+      update privado.ajustes set fallos = fallos + 1 where unica;   -- Supabase exige el where
       return json_build_object('error', 'codigo');
     end if;
     insert into privado.jugadores (apodo, pin)
